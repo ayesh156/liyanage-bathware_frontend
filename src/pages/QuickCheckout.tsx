@@ -1,4 +1,4 @@
-﻿import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { Wifi, WifiOff } from 'lucide-react';
+import { matchesAnywhere } from '../lib/searchUtils';
 import { useCheckoutLiveSync, CartStatePayload, InvoiceSavedPayload } from '../hooks/useCheckoutLiveSync';
 
 interface QuickInvoiceItem extends InvoiceItem {
@@ -461,7 +462,7 @@ export const QuickCheckout: React.FC = () => {
   // searchByNo:      match against product.no         (default ON)
   const [searchByKey, setSearchByKey] = useState<boolean>(true);
   const [searchBarcode, setSearchBarcode] = useState<boolean>(false); // 🌟 [FIX] Barcode default unticked
-  const [searchByName, setSearchByName] = useState<boolean>(false);
+  const [searchByName, setSearchByName] = useState<boolean>(true);
   const [searchByNo, setSearchByNo] = useState<boolean>(true);
 
   // Stepped navigation state
@@ -940,44 +941,46 @@ export const QuickCheckout: React.FC = () => {
       };
     };
 
-    const scoreField = (fieldRaw: string, isBarcode: boolean = false): 0 | 1 | 2 => {
+    const scoreField = (fieldRaw: string, isBarcode: boolean = false): 0 | 1 | 2 | 3 => {
       if (!fieldRaw) return 0;
       const field = fieldRaw.toLowerCase();
       const strippedField = field.replace(/\s+/g, '');
-      const fieldTokens = field.split(/\s+/).filter(Boolean);
 
-      if (strippedField === strippedQuery) return 2;
-      if (
-        queryTokens.length === fieldTokens.length &&
-        queryTokens.every((tok, i) => tok === fieldTokens[i])
-      ) return 2;
-      // 🚨 BARCODE STRICT PREFIX RULE: Barcodes MUST match from the 1st character onwards.
-      // NEVER use substring `includes()` for barcodes — typing "18" or "186" must NOT
-      // match a longer barcode like "991860" mid-sequence.
-      if (strippedQuery.length > 0) {
-        if (isBarcode) {
-          if (strippedField.startsWith(strippedQuery)) return 1;
-        } else {
-          if (strippedField.includes(strippedQuery)) return 1;
-        }
-      }
+      if (strippedField === strippedQuery || field === normalizedQuery) return 3;
+      if (field.startsWith(normalizedQuery) || strippedField.startsWith(strippedQuery)) return 2;
+      if (matchesAnywhere(raw, [fieldRaw])) return 1;
+
       return 0;
     };
 
     const scored: Array<{ item: typeof inventoryItems[0]; score: number }> = [];
+    const hasAnyScope = searchByKey || searchBarcode || searchByName || searchByNo;
+
     for (const item of inventoryItems) {
       let score = 0;
-      // Conditionally score each field based on which checkboxes are active (OR logic)
+      const sinhalaName = item.nameSinhala || item.nameSi || '';
+
       if (searchByKey) score = Math.max(score, scoreField(item.searchKey || ''));
       if (searchBarcode) score = Math.max(score, scoreField(item.barcode || '', true));
-      if (searchByName) score = Math.max(score, scoreField(item.name || ''));
+      if (searchByName) {
+        score = Math.max(score, scoreField(item.name || ''));
+        if (sinhalaName) score = Math.max(score, scoreField(sinhalaName));
+      }
       if (searchByNo) score = Math.max(score, scoreField(item.no || ''));
+
+      // If no scope is selected or scope match was not found, check anywhere across all fields
+      if (!hasAnyScope) {
+        if (matchesAnywhere(raw, [item.no, item.searchKey, item.name, sinhalaName, item.barcode, item.productCategory])) {
+          score = Math.max(score, 1);
+        }
+      }
+
       if (score > 0) scored.push({ item, score });
     }
 
-    const hasExact = scored.some(s => s.score === 2);
+    const hasExact = scored.some(s => s.score === 3);
     const filtered = hasExact
-      ? scored.filter(s => s.score === 2)
+      ? scored.filter(s => s.score === 3)
       : scored;
 
     filtered.sort((a, b) => b.score - a.score);
@@ -4469,7 +4472,7 @@ export const QuickCheckout: React.FC = () => {
                         const filteredCategoryProducts = catProducts;
 
                         return (
-                          <div className={`${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'} border relative flex flex-col min-w-0 w-full max-w-full overflow-x-hidden overflow-x-clip min-h-0`}>
+                          <div className={`${isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'} border relative flex flex-col min-w-0 w-full max-w-full overflow-x-hidden min-h-0`}>
                             <>
                               <div
                                 onMouseDown={handlePopoverDragStart}

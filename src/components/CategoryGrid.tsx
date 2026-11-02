@@ -5,6 +5,7 @@ import { Category, InventoryProduct } from '../types/index';
 import { useTheme } from '../contexts/ThemeContext';
 import { useCatalog } from '../contexts/CatalogContext';
 import { Search, Package, ChevronDown, ChevronUp, Plus } from 'lucide-react';
+import { matchesAnywhere } from '../lib/searchUtils';
 
 interface CategoryGridProps {
   onItemSelect: (item: { id: string; sku: string; name: string; nameSi?: string; unitRate: number; stock: number; unit: string }, category: Category) => void;
@@ -43,25 +44,34 @@ const DEFAULT_VISIBLE = DEFAULT_ROW_COUNT * ITEMS_PER_ROW;
 /** Display-friendly version of InventoryProduct for the grid popover */
 interface CatalogDisplayItem {
   id: string;
+  no?: string;
   sku: string;
   name: string;
+  nameSinhala?: string;
   nameSi?: string;
+  barcode?: string;
   unitRate: number;
   stock: number;
   unit: string;
   categoryId: string;
+  category?: string;
 }
 
 /** Convert InventoryProduct to display item */
 function toDisplayItem(item: InventoryProduct): CatalogDisplayItem {
   return {
     id: item.id,
+    no: item.no,
     sku: item.searchKey,
     name: item.name,
+    nameSinhala: item.nameSinhala,
+    nameSi: item.nameSi,
+    barcode: item.barcode,
     unitRate: item.salesPrice,
     stock: item.storeQty,
     unit: 'piece',
     categoryId: item.categoryId || '',
+    category: item.productCategory,
   };
 }
 
@@ -162,10 +172,8 @@ const sortedCategories = useMemo(() => {
 
   const filteredCategories = useMemo(() => {
     if (!searchFilter.trim()) return sortedCategories;
-    const q = searchFilter.toLowerCase();
     return sortedCategories.filter(cat =>
-      cat.name.toLowerCase().includes(q) ||
-      (cat.nameAlt && cat.nameAlt.includes(q))
+      matchesAnywhere(searchFilter, [cat.name, cat.nameAlt, (cat as any).nameSinhala, (cat as any).nameSi, cat.description])
     );
   }, [sortedCategories, searchFilter]);
 
@@ -358,10 +366,15 @@ const sortedCategories = useMemo(() => {
               {activeCategoryItems.length > 0 ? (
                 activeCategoryItems.filter(item => {
                   if (!modalFilter.trim()) return true;
-                  const q = modalFilter.toLowerCase();
-                  return item.name.toLowerCase().includes(q) ||
-                    item.sku.toLowerCase().includes(q) ||
-                    (item.nameSi && item.nameSi.includes(q));
+                  return matchesAnywhere(modalFilter, [
+                    item.no,
+                    item.sku,
+                    item.name,
+                    item.nameSinhala,
+                    item.nameSi,
+                    item.barcode,
+                    item.category,
+                  ]);
                 }).map((item) => (
                   <button
                     key={item.id}

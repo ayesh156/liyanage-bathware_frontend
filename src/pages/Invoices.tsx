@@ -22,6 +22,7 @@ import { InvoicePreviewModal } from '../components/modals/InvoicePreviewModal';
 import { printInvoice } from '../components/modals/PrintInvoiceModal';
 import { useIsMobile } from '../hooks/use-mobile';
 import { toast } from 'react-toastify';
+import { matchesAnywhere } from '../lib/searchUtils';
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50, 100];
 
@@ -185,8 +186,14 @@ export const Invoices: React.FC = () => {
   const filteredInvoices = useMemo(() => {
     return invoices.filter((inv) => {
       const matchesSearch =
-        inv.invoiceNumber?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        inv.customerName?.toLowerCase().includes(searchQuery.toLowerCase());
+        !searchQuery.trim() ||
+        matchesAnywhere(searchQuery, [
+          inv.invoiceNumber,
+          inv.customerName,
+          inv.customerPhone,
+          inv.status,
+          inv.paymentMethod,
+        ]);
 
       const matchesStatus = statusFilter === 'all' || inv.status === statusFilter;
 

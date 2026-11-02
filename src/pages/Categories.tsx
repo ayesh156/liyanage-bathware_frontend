@@ -17,6 +17,7 @@ import {
   ChevronsLeft, ChevronsRight, GripVertical
 } from 'lucide-react';
 import SortButton from '../components/ui/SortButton';
+import { matchesAnywhere } from '../lib/searchUtils';
 
 const ROWS_PER_PAGE_OPTIONS = [10, 25, 50, 100];
 const HARDWARE_CATEGORY_NAME = 'HARDWARE';
@@ -73,23 +74,35 @@ export const Categories: React.FC = () => {
   // Check if category has active filters
   const hasActiveFilters = searchQuery.length > 0;
 
-  // Filter and sort categories — HARDWARE is ALWAYS pinned to the top row (Row 0)
+  // Filter and sort categories — HARDWARE is ALWAYS pinned to the top row (Row 0) when no search filter
   const filteredCategories = useMemo(() => {
     const hardwareCat = categories.find(isHardwareCategory);
     const otherCats = categories.filter(cat => !isHardwareCategory(cat));
 
-    const filteredOthers = otherCats.filter(cat => {
-      if (!searchQuery) return true;
-      const q = searchQuery.toLowerCase();
-      return cat.name.toLowerCase().includes(q) ||
-        (cat.nameSinhala && cat.nameSinhala.includes(q)) ||
-        (cat.description && cat.description.toLowerCase().includes(q));
-    }).sort((a, b) => {
+    const matchesCat = (cat: Category) => {
+      if (!searchQuery.trim()) return true;
+      return matchesAnywhere(searchQuery, [
+        cat.name,
+        cat.nameSinhala,
+        (cat as any).nameSi,
+        (cat as any).nameAlt,
+        cat.description,
+      ]);
+    };
+
+    if (searchQuery.trim()) {
+      return categories.filter(matchesCat).sort((a, b) => {
+        const comparison = a.name.localeCompare(b.name);
+        return sortOrder === 'asc' ? comparison : -comparison;
+      });
+    }
+
+    const sortedOthers = otherCats.sort((a, b) => {
       const comparison = a.name.localeCompare(b.name);
       return sortOrder === 'asc' ? comparison : -comparison;
     });
 
-    return hardwareCat ? [hardwareCat, ...filteredOthers] : filteredOthers;
+    return hardwareCat ? [hardwareCat, ...sortedOthers] : sortedOthers;
   }, [categories, searchQuery, sortOrder]);
 
   // Pagination

@@ -18,6 +18,7 @@ import { ProductFormModal } from './ProductFormModal';
 import { DeleteConfirmationModal } from './modals/DeleteConfirmationModal';
 import ProductNameTooltip from './ProductNameTooltip';
 import { formatShortProductId } from '../lib/utils';
+import { matchesAnywhere } from '../lib/searchUtils';
 
 function deriveStatus(storeQty: number): InventoryProduct['status'] {
   if (storeQty === 0) return 'Out of Stock';
@@ -331,34 +332,42 @@ export const ProductTable: React.FC<ProductTableProps> = ({ items, setItems, onD
       result = result.filter((i) => {
         let match = false;
 
-        // Search Key (default ON) — STRICTLY NO whitespace stripping/exemption
+        // Search Key — match ANYWHERE in searchKey with multi-token support
         if (searchByKey) {
-          // Strip and ignore all spaces from both the query and the database searchKey
-          const cleanQuery = q.replace(/\s+/g, '').toLowerCase();
-          const cleanSearchKey = i.searchKey ? i.searchKey.replace(/\s+/g, '').toLowerCase() : '';
-
-          match = match || cleanSearchKey.startsWith(cleanQuery);
+          match = match || matchesAnywhere(q, [i.searchKey]);
         }
-        // Barcode
+        // Barcode — match anywhere in barcode
         if (searchBarcode) {
-          match = match || (i.barcode && i.barcode.toLowerCase().includes(q));
+          match = match || matchesAnywhere(q, [i.barcode]);
         }
 
-        // Product Name
+        // Product Name — match English or Sinhala name anywhere
         if (searchByName) {
-          match = match || (i.name && i.name.toLowerCase().includes(q));
+          match = match || matchesAnywhere(q, [i.name, i.nameSinhala, i.nameSi]);
         }
 
-        // Product Category
+        // Product Category — match English or Sinhala category anywhere
         if (searchByCategory) {
-          match = match || (i.productCategory && i.productCategory.toLowerCase().includes(q));
+          match = match || matchesAnywhere(q, [i.productCategory, i.categorySi]);
         }
 
         // Product No (#1000, etc.)
-        // 🚨 FIX: Search `no` when searchByNo is checked, OR when searchByKey
-        // is active (default), OR when no scope is selected at all (fallback).
-        if (searchByNo || searchByKey || !hasAnyScopeSelected) {
-          match = match || (i.no && i.no.toLowerCase().includes(q));
+        if (searchByNo || (searchByKey && !match)) {
+          match = match || matchesAnywhere(q, [i.no]);
+        }
+
+        // Fallback: If no checkbox is selected, match anywhere across all product fields
+        if (!hasAnyScopeSelected) {
+          match = matchesAnywhere(q, [
+            i.no,
+            i.searchKey,
+            i.name,
+            i.nameSinhala,
+            i.nameSi,
+            i.barcode,
+            i.productCategory,
+            i.categorySi,
+          ]);
         }
 
         return match;
