@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, ReactNode, useEffect } from 'react';
 import api from '../lib/api';
+import { checkAppVersion } from '../lib/appVersionCheck';
 
 interface AuthUser {
   id?: number;
@@ -113,6 +114,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setToken(data.token);
       setUser(data.user);
       setIsAuthenticated(true);
+      void checkAppVersion(true);
       return true;
     } catch (err: unknown) {
       // Extract the actual error message from the backend response

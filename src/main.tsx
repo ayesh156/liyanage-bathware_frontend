@@ -13,6 +13,9 @@ import { AuthProvider, useAuth } from "./contexts/AuthContext";
 import { CatalogProvider } from "./contexts/CatalogContext";
 import { AdminLayout } from "./components/AdminLayout";
 import { Login } from "./pages/Login";
+import { initAppVersionSync } from "./lib/appVersionCheck";
+
+initAppVersionSync();
 
 // Lazy load all pages
 const QuickCheckout = lazy(() => import("./pages/QuickCheckout").then(m => ({ default: m.QuickCheckout })));

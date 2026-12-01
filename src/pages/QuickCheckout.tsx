@@ -2271,7 +2271,7 @@ export const QuickCheckout: React.FC = () => {
   // ==================== MOBILE LAYOUT ====================
   if (isMobile) {
     return (
-      <div className={`min-h-screen w-full m-0 p-0 overflow-x-hidden ${isDark ? 'bg-slate-900' : 'bg-slate-50'} pb-80`}>
+      <div className={`min-h-screen w-full max-w-full m-0 p-0 overflow-x-hidden ${isDark ? 'bg-slate-900' : 'bg-slate-50'} pb-[calc(290px+env(safe-area-inset-bottom))]`}>
         <ShortcutMapOverlay
           isOpen={showShortcutMap}
           onClose={() => setShowShortcutMap(false)}
@@ -2335,8 +2335,7 @@ export const QuickCheckout: React.FC = () => {
           </div>
 
           {/* 2. Search Filters (Modern Mobile Pills/Chips) */}
-          <div className="-mx-3.5 px-3.5 flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar" style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}>
-            <style>{`.hide-scrollbar::-webkit-scrollbar { display: none; }`}</style>
+          <div className="flex items-center flex-wrap gap-1.5 pb-0.5">
             {[
               { id: 'barcode', label: 'Barcode', state: searchBarcode, setter: setSearchBarcode },
               { id: 'key', label: 'Search Key', state: searchByKey, setter: setSearchByKey },
@@ -2823,7 +2822,7 @@ export const QuickCheckout: React.FC = () => {
             <div className={`w-10 h-1 rounded-full ${isDark ? 'bg-slate-700' : 'bg-slate-300'}`} />
           </div>
 
-          <div className="px-3.5 pb-4 space-y-2.5">
+          <div className="px-3.5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] space-y-2.5">
             {/* 1. Live Bill Summary Bar */}
             <div className="flex items-center justify-between">
               <div>
@@ -2950,7 +2949,6 @@ export const QuickCheckout: React.FC = () => {
                   <>
                     <Printer className="w-3.5 h-3.5 flex-shrink-0" />
                     <span className="truncate">{editInvoiceId ? t('quickCheckout.updateAndPrint', 'Update & Print') : t('quickCheckout.checkoutAndPrint', 'Print')}</span>
-                    <span className="text-[10px] opacity-70 font-mono">F12</span>
                   </>
                 )}
               </button>
@@ -2967,7 +2965,6 @@ export const QuickCheckout: React.FC = () => {
               >
                 <CheckCircle className="w-3.5 h-3.5 flex-shrink-0" />
                 <span className="truncate">{editInvoiceId ? t('quickCheckout.updateInvoice', 'Update Invoice') : t('quickCheckout.quickSave', 'Quick Save')}</span>
-                <span className="text-[10px] opacity-70 font-mono">F9</span>
               </button>
             </div>
           </div>

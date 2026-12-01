@@ -919,26 +919,41 @@ export const ProductTable: React.FC<ProductTableProps> = ({ items, setItems, onD
                     </div>
                   </div>
 
-                  {/* Bottom Row: Price, Stock & Actions */}
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-700/20">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div>
-                        <span className={`text-[9px] uppercase block ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Sales / Display</span>
-                        <span className={`text-xs font-mono font-bold whitespace-nowrap ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`}>
-                          {formatPrice(item.salesPrice)}
-                        </span>
-                        {item.displayPrice > 0 && item.displayPrice !== item.salesPrice && (
-                          <span className={`text-[10px] font-mono ml-1 whitespace-nowrap ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                            / {formatPrice(item.displayPrice)}
-                          </span>
-                        )}
-                      </div>
-                      <div>
-                        <span className={`text-[9px] uppercase block ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Stock</span>
-                        <span className={`text-xs font-mono font-bold whitespace-nowrap ${getCellColor(item, 'storeQty')}`}>
-                          {item.storeQty.toLocaleString()}
-                        </span>
-                      </div>
+                  {/* Compact 4-Price Strip */}
+                  <div className={`grid grid-cols-4 gap-1.5 pt-2 border-t ${isDark ? 'border-slate-700/30' : 'border-slate-200/80'}`}>
+                    <div className={`px-1.5 py-1 rounded ${isDark ? 'bg-slate-900/50' : 'bg-white border border-slate-200/60'}`}>
+                      <span className={`text-[9px] uppercase block leading-tight ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Cost</span>
+                      <span className={`text-[11px] font-mono font-semibold whitespace-nowrap block truncate ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                        {item.cost.toLocaleString()}
+                      </span>
+                    </div>
+                    <div className={`px-1.5 py-1 rounded ${isDark ? 'bg-slate-900/50' : 'bg-white border border-slate-200/60'}`}>
+                      <span className={`text-[9px] uppercase block leading-tight ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Last</span>
+                      <span className={`text-[11px] font-mono font-semibold whitespace-nowrap block truncate ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+                        {item.lastPrice.toLocaleString()}
+                      </span>
+                    </div>
+                    <div className={`px-1.5 py-1 rounded ${isDark ? 'bg-emerald-500/10 border border-emerald-500/20' : 'bg-emerald-50 border border-emerald-200/70'}`}>
+                      <span className={`text-[9px] uppercase block leading-tight ${isDark ? 'text-emerald-400/80' : 'text-emerald-600/80'}`}>Sales</span>
+                      <span className={`text-[11px] font-mono font-bold whitespace-nowrap block truncate ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`}>
+                        {item.salesPrice.toLocaleString()}
+                      </span>
+                    </div>
+                    <div className={`px-1.5 py-1 rounded ${isDark ? 'bg-slate-900/50' : 'bg-white border border-slate-200/60'}`}>
+                      <span className={`text-[9px] uppercase block leading-tight ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Display</span>
+                      <span className={`text-[11px] font-mono font-semibold whitespace-nowrap block truncate ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+                        {item.displayPrice.toLocaleString()}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Card Footer: Stock & Actions */}
+                  <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-700/20">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className={`text-[10px] uppercase ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Stock:</span>
+                      <span className={`text-xs font-mono font-bold whitespace-nowrap ${getCellColor(item, 'storeQty')}`}>
+                        {item.storeQty.toLocaleString()}
+                      </span>
                     </div>
 
                     <div className="flex items-center gap-1 flex-shrink-0">
