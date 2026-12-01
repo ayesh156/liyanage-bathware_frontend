@@ -292,14 +292,14 @@ export const Invoices: React.FC = () => {
           <h1 className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{t('invoices.title')}</h1>
           <p className={`text-xs mt-0.5 ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>{t('invoices.description')}</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button onClick={handleRefresh}
-            className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-slate-500 to-slate-600 hover:from-slate-600 hover:to-slate-700 text-white rounded-lg font-medium transition-all shadow shadow-slate-500/20 text-xs">
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> {loading ? 'Syncing...' : 'Refresh'}
+            className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-slate-500 to-slate-600 hover:from-slate-600 hover:to-slate-700 text-white rounded-lg font-medium transition-all shadow shadow-slate-500/20 text-xs whitespace-nowrap">
+            <RefreshCw className={`w-3.5 h-3.5 flex-shrink-0 ${loading ? 'animate-spin' : ''}`} /> {loading ? 'Syncing...' : 'Refresh'}
           </button>
           <button onClick={() => navigate('/invoices/quick-checkout')}
-            className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white rounded-lg font-medium transition-all shadow shadow-orange-500/20 text-xs">
-            <Plus className="w-3.5 h-3.5" /> {t('invoices.addInvoice')}
+            className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white rounded-lg font-medium transition-all shadow shadow-orange-500/20 text-xs whitespace-nowrap">
+            <Plus className="w-3.5 h-3.5 flex-shrink-0" /> {t('invoices.addInvoice')}
           </button>
         </div>
       </div>
@@ -314,14 +314,14 @@ export const Invoices: React.FC = () => {
         ].map((item, i) => {
           const Icon = item.icon;
           return (
-            <div key={i} className={`p-3 rounded-lg border ${isDark ? 'bg-slate-800/30 border-slate-700/50' : 'bg-white border-slate-200 shadow-sm'}`}>
-              <div className="flex items-center gap-2">
-                <div className={`w-8 h-8 bg-${item.color}-500/10 rounded-lg flex items-center justify-center`}>
+            <div key={i} className={`p-3 rounded-lg border min-w-0 ${isDark ? 'bg-slate-800/30 border-slate-700/50' : 'bg-white border-slate-200 shadow-sm'}`}>
+              <div className="flex items-center gap-2 min-w-0">
+                <div className={`w-8 h-8 flex-shrink-0 bg-${item.color}-500/10 rounded-lg flex items-center justify-center`}>
                   <Icon className={`w-4 h-4 text-${item.color}-400`} />
                 </div>
-                <div>
-                  <p className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{item.value}</p>
-                  <p className={`text-[10px] ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{item.label}</p>
+                <div className="min-w-0">
+                  <p className={`text-base sm:text-lg font-bold whitespace-nowrap ${isDark ? 'text-white' : 'text-slate-900'}`}>{item.value}</p>
+                  <p className={`text-[10px] truncate ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{item.label}</p>
                 </div>
               </div>
             </div>
@@ -677,12 +677,12 @@ export const Invoices: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className={`flex items-center justify-between px-4 py-2.5 border-t ${isDark ? 'border-slate-700/40' : 'border-slate-200'}`}>
-          <div className="flex items-center gap-3">
-            <span className={`text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+        <div className={`flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 border-t ${isDark ? 'border-slate-700/40' : 'border-slate-200'}`}>
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <span className={`text-[10px] whitespace-nowrap ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
               Showing {filteredInvoices.length > 0 ? `${startItem}-${endItem}` : '0-0'} of {filteredInvoices.length}
             </span>
-            <div className={`flex items-center gap-1.5 text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            <div className={`flex items-center gap-1.5 text-[10px] whitespace-nowrap ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
               <span>Rows:</span>
               <select value={rowsPerPage} onChange={(e) => setRowsPerPage(Number(e.target.value))}
                 className={`px-1.5 py-0.5 text-[10px] border rounded transition-colors focus:outline-none focus:ring-1 focus:ring-orange-500/50 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>

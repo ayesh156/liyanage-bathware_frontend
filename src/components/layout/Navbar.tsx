@@ -101,10 +101,10 @@ export const Navbar: React.FC = () => {
         title="shaa-fm-iframe"
       />
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 sm:gap-2">
         <button
           onClick={togglePlay}
-          className={`relative p-2.5 rounded-xl border transition-all duration-300 ${
+          className={`relative p-2 sm:p-2.5 rounded-xl border transition-all duration-300 ${
             isPlaying
               ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-400 shadow-emerald-500/20 shadow-lg'
               : theme === 'dark'

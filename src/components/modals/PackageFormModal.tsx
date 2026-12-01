@@ -218,29 +218,30 @@ export const PackageFormModal: React.FC<PackageFormModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className={`max-w-2xl max-h-[90vh] overflow-y-auto p-0 ${isDark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'}`}>
+      <DialogContent className={`w-[calc(100vw-16px)] sm:w-full max-w-2xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col overflow-hidden p-0 ${isDark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'}`}>
         <DialogHeader className="sr-only">
           <DialogTitle>Create New Package</DialogTitle>
           <DialogDescription>Add a product package bundle with items</DialogDescription>
         </DialogHeader>
 
         {/* Header */}
-        <div className="p-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-              <Boxes className="w-6 h-6" />
+        <div className="p-3.5 sm:p-4 bg-gradient-to-r from-amber-500 to-orange-500 text-white flex items-center justify-between flex-shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+              <Boxes className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <h2 className="text-base font-bold">Create New Package / Set</h2>
-              <p className="text-xs text-amber-100">භාණ්ඩ කිහිපයක් එකතු කර තනි පැකේජයක් ලෙස මිල නියම කරන්න</p>
+            <div className="min-w-0">
+              <h2 className="text-sm sm:text-base font-bold truncate">Create New Package / Set</h2>
+              <p className="text-[11px] sm:text-xs text-amber-100 truncate">භාණ්ඩ කිහිපයක් එකතු කර තනි පැකේජයක් ලෙස මිල නියම කරන්න</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-1 rounded-lg hover:bg-white/20">
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-white/20 flex-shrink-0">
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-4 space-y-4">
+        <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+          <div className="p-4 space-y-4 flex-1 overflow-y-auto min-h-0">
           {/* Main info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
@@ -401,15 +402,16 @@ export const PackageFormModal: React.FC<PackageFormModalProps> = ({
             )}
           </div>
 
-          <div className="flex justify-between items-center text-xs pt-1">
+          <div className="flex flex-wrap justify-between items-center gap-2 text-xs pt-1">
             <span className="text-slate-400">Items Individual Total: <b className="text-slate-300">Rs. {totalCalculatedValue.toLocaleString()}</b></span>
             {packagePrice && Number(packagePrice) > 0 && (
               <span className="text-emerald-500 font-bold">Package Offer Price: Rs. {Number(packagePrice).toLocaleString()}</span>
             )}
           </div>
+          </div>
 
-          {/* Submit */}
-          <div className="flex justify-end gap-2 pt-2 border-t border-slate-700/50">
+          {/* Sticky Footer Submit */}
+          <div className={`flex justify-end gap-2 px-4 py-3 border-t flex-shrink-0 ${isDark ? 'border-slate-700/50 bg-slate-900' : 'border-slate-200 bg-white'}`}>
             <button
               type="button"
               onClick={onClose}

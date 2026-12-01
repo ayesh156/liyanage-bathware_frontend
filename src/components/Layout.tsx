@@ -137,11 +137,11 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             </nav>
 
             {/* Right side */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className="relative w-10 h-10 rounded-xl dark:bg-slate-800/50 bg-slate-100 dark:border-slate-700/50 border-slate-200 border flex items-center justify-center dark:hover:bg-slate-700/50 hover:bg-slate-200 transition-all duration-300 group"
+                className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-xl dark:bg-slate-800/50 bg-slate-100 dark:border-slate-700/50 border-slate-200 border flex items-center justify-center dark:hover:bg-slate-700/50 hover:bg-slate-200 transition-all duration-300 group"
                 title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               >
                 <Sun className={`w-5 h-5 text-amber-500 absolute transition-all duration-300 ${theme === 'dark' ? 'opacity-0 rotate-90 scale-0' : 'opacity-100 rotate-0 scale-100'}`} />

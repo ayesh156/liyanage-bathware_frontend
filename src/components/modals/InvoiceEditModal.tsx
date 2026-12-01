@@ -171,13 +171,13 @@ export const InvoiceEditModal: React.FC<InvoiceEditModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto p-0">
+      <DialogContent className="w-[calc(100vw-16px)] sm:w-full max-w-5xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col overflow-hidden p-0">
         <DialogHeader className="sr-only">
           <DialogTitle>Edit Invoice</DialogTitle>
           <DialogDescription>Edit invoice details, customer information, and line items</DialogDescription>
         </DialogHeader>
         {/* Header */}
-        <div className="bg-gradient-to-r from-amber-500 to-orange-600 p-6 text-white">
+        <div className="bg-gradient-to-r from-amber-500 to-orange-600 p-4 sm:p-6 text-white flex-shrink-0">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
@@ -192,7 +192,7 @@ export const InvoiceEditModal: React.FC<InvoiceEditModalProps> = ({
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-6 flex-1 overflow-y-auto min-h-0">
           {/* Customer & Status Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Customer Selection */}

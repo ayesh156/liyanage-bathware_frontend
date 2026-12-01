@@ -5,8 +5,9 @@ import {
   Search, Package, AlertTriangle, XCircle, CheckCircle,
   Filter, RefreshCw, SortAsc, SortDesc, DollarSign, Hash,
   Edit3, Trash2, Pencil, ChevronLeft, ChevronRight,
-  ChevronsLeft, ChevronsRight, ChevronDown, X,
+  ChevronsLeft, ChevronsRight, ChevronDown, X, SlidersHorizontal, ScanLine,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import api, { isNetworkError, getNetworkErrorMessage } from '../lib/api';
 import { useCatalog } from '../contexts/CatalogContext';
@@ -239,7 +240,9 @@ interface ProductTableProps {
 export const ProductTable: React.FC<ProductTableProps> = ({ items, setItems, onDelete, onEditPackage }) => {
   const { theme } = useTheme();
   const { user: currentUser } = useAuth();
+  const navigate = useNavigate();
   const isDark = theme === 'dark';
+  const [isFilterExpanded, setIsFilterExpanded] = useState(false);
   const { categories: catalogCategories, updateInventoryItem, syncCategoriesFromServer } = useCatalog();
   const categoryIdMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -640,8 +643,125 @@ export const ProductTable: React.FC<ProductTableProps> = ({ items, setItems, onD
           type="text" anchorRect={barcodeRect} onSave={(val) => handleBarcodeSave(activeBarcodeEditId, String(val))} onClose={() => { setActiveBarcodeEditId(null); setBarcodeRect(null); }} />
       )}
 
-      {/* ── BALANCED HORIZONTAL TOOLBAR with permanently visible filters ── */}
-      <div className={`p-4 rounded-lg border ${isDark ? 'bg-slate-800/50 border-slate-700/50' : 'bg-white border-slate-200 shadow-sm'}`}>
+      {/* ── MOBILE COLLAPSIBLE FILTER TOOLBAR (< md) ── */}
+      <div className={`block md:hidden rounded-xl border relative ${isDark ? 'bg-slate-800/60 border-slate-700/60' : 'bg-white border-slate-200 shadow-sm'}`}>
+        <div className="p-2.5 flex items-center justify-between gap-2">
+          <div className="relative flex-1 min-w-0">
+            <Search className={`absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`} />
+            <input
+              type="text"
+              placeholder={t('products.searchPlaceholder')}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className={`w-full pl-8 pr-8 py-1.5 text-xs border rounded-lg focus:outline-none focus:ring-1 focus:ring-orange-500/50 ${isDark ? 'bg-slate-900/60 border-slate-700 text-white placeholder:text-slate-500' : 'bg-slate-50 border-slate-200 text-slate-900'}`}
+            />
+            {searchQuery.length > 0 && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className={`absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded ${isDark ? 'text-slate-400 hover:text-white' : 'text-slate-400 hover:text-slate-700'}`}
+              >
+                <X className="w-3 h-3" />
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            <button
+              onClick={() => setIsFilterExpanded(!isFilterExpanded)}
+              className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap ${
+                hasActiveFilters || isFilterExpanded
+                  ? 'bg-orange-500/10 border-orange-500/30 text-orange-400'
+                  : isDark ? 'bg-slate-700/50 border-slate-600 text-slate-300' : 'bg-slate-100 border-slate-200 text-slate-700'
+              }`}
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 flex-shrink-0" />
+              {hasActiveFilters && <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />}
+              <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${isFilterExpanded ? 'rotate-180' : ''}`} />
+            </button>
+
+            <SortButton currentSortOrder={sortDir} onSortToggle={() => handleSort(sortField)} />
+          </div>
+        </div>
+
+        {isFilterExpanded && (
+          <div className={`px-3 py-3 border-t space-y-3 ${isDark ? 'border-slate-700/40 bg-slate-900/40' : 'border-slate-100 bg-slate-50/50'}`}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label className="text-[10px] font-semibold text-slate-400 mb-1 block">Category</label>
+                <SearchableSelect
+                  options={categories}
+                  value={categoryFilter}
+                  onChange={(v) => setCategoryFilter(v)}
+                  placeholder="Search category..."
+                  isDark={isDark}
+                  allLabel={t('filters.allCategories')}
+                  getOptionLabel={(value) => categoryLabelByName.get(value) || value}
+                />
+              </div>
+              <div>
+                <label className="text-[10px] font-semibold text-slate-400 mb-1 block">Status</label>
+                <SearchableSelect
+                  options={['Available', 'Low Stock', 'Out of Stock']}
+                  value={statusFilter}
+                  onChange={(v) => setStatusFilter(v)}
+                  placeholder="Search status..."
+                  isDark={isDark}
+                  allLabel={t('filters.allStatus')}
+                />
+              </div>
+            </div>
+
+            <div>
+              <span className={`text-[10px] font-semibold uppercase tracking-wider block mb-1.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                Search In
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { label: 'Barcode', checked: searchBarcode, onChange: setSearchBarcode },
+                  { label: 'Search Key', checked: searchByKey, onChange: setSearchByKey },
+                  { label: 'Product Name', checked: searchByName, onChange: setSearchByName },
+                  { label: 'Category', checked: searchByCategory, onChange: setSearchByCategory },
+                  { label: 'Product No', checked: searchByNo, onChange: setSearchByNo },
+                ].map((chip) => (
+                  <label
+                    key={chip.label}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-medium cursor-pointer select-none whitespace-nowrap transition-colors ${
+                      chip.checked
+                        ? isDark ? 'bg-amber-500/15 border-amber-500/40 text-amber-400' : 'bg-amber-50 border-amber-300 text-amber-700'
+                        : isDark ? 'bg-slate-800 border-slate-700 text-slate-400' : 'bg-white border-slate-200 text-slate-600'
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={chip.checked}
+                      onChange={(e) => chip.onChange(e.target.checked)}
+                      className="accent-amber-500 w-3 h-3 rounded"
+                    />
+                    <span>{chip.label}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-1 border-t border-slate-700/20">
+              <span className={`text-[10px] font-medium whitespace-nowrap ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                {t('products.itemsCount', { count: filteredItems.length })}
+              </span>
+              {hasActiveFilters && (
+                <button
+                  onClick={clearFilters}
+                  className="text-xs text-orange-400 hover:underline flex items-center gap-1 whitespace-nowrap"
+                >
+                  <X className="w-3 h-3" /> Clear Filters
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* ── BALANCED HORIZONTAL TOOLBAR with permanently visible filters (Desktop md+) ── */}
+      <div className={`hidden md:block p-4 rounded-lg border ${isDark ? 'bg-slate-800/50 border-slate-700/50' : 'bg-white border-slate-200 shadow-sm'}`}>
         <div className="flex items-center gap-4">
           <div className="relative flex-1 max-w-xl">
             <Search className={`absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`} />
@@ -738,9 +858,123 @@ export const ProductTable: React.FC<ProductTableProps> = ({ items, setItems, onD
         </div>
       </div>
 
-      {/* ── MAIN TABLE ── */}
+      {/* ── MAIN TABLE & MOBILE CARDS ── */}
       <div className={`rounded-lg border overflow-hidden max-w-full overflow-x-hidden ${isDark ? 'bg-slate-900/95 border-slate-700/50' : 'bg-white border-slate-200 shadow-sm'}`}>
-        <div className="overflow-x-auto">
+        {/* Mobile Product Cards (< md) */}
+        <div className="block md:hidden divide-y divide-slate-700/30 p-2 space-y-2">
+          {paginatedItems.length === 0 ? (
+            <div className="text-center py-8 text-xs text-slate-400">
+              <Package className="w-7 h-7 mx-auto mb-2 text-slate-500" />
+              No products found
+            </div>
+          ) : (
+            paginatedItems.map((item) => {
+              const st = statusConfig[item.status] || statusConfig['Out of Stock'];
+              const displayNo = item.no || formatShortProductId(item.id) || '—';
+              const displayName = isSinhala ? (item.nameSinhala || item.name) : item.name;
+              const secondaryName = isSinhala ? item.name : (item.nameSinhala || item.nameSi);
+              const categoryLabel = resolveCategoryLabel(item);
+              return (
+                <div
+                  key={item.id}
+                  className={`p-3 rounded-lg border transition-all space-y-2 ${isDark ? 'bg-slate-800/40 border-slate-700/60' : 'bg-slate-50 border-slate-200'}`}
+                >
+                  {/* Top Row: Product No + Search Key + Status */}
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className={`text-[11px] font-mono font-bold whitespace-nowrap ${isDark ? 'text-amber-400' : 'text-amber-600'}`}>
+                        #{displayNo}
+                      </span>
+                      {item.searchKey && (
+                        <span className={`text-[11px] font-mono font-semibold truncate ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`}>
+                          {item.searchKey}
+                        </span>
+                      )}
+                    </div>
+                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium whitespace-nowrap flex-shrink-0 ${st.bg} ${st.text} ${st.border} border`}>
+                      {st.icon}
+                      <span>{item.status}</span>
+                    </span>
+                  </div>
+
+                  {/* Middle: Product Name (EN/SI) + Category */}
+                  <div className="space-y-1">
+                    <p className={`text-xs font-semibold leading-snug ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                      {displayName}
+                    </p>
+                    {secondaryName && secondaryName !== displayName && (
+                      <p className={`text-[11px] leading-snug ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                        {secondaryName}
+                      </p>
+                    )}
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                        {categoryLabel}
+                      </span>
+                      {item.barcode && (
+                        <span className={`text-[10px] font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                          {item.barcode}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Bottom Row: Price, Stock & Actions */}
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-700/20">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div>
+                        <span className={`text-[9px] uppercase block ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Sales / Display</span>
+                        <span className={`text-xs font-mono font-bold whitespace-nowrap ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`}>
+                          {formatPrice(item.salesPrice)}
+                        </span>
+                        {item.displayPrice > 0 && item.displayPrice !== item.salesPrice && (
+                          <span className={`text-[10px] font-mono ml-1 whitespace-nowrap ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                            / {formatPrice(item.displayPrice)}
+                          </span>
+                        )}
+                      </div>
+                      <div>
+                        <span className={`text-[9px] uppercase block ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>Stock</span>
+                        <span className={`text-xs font-mono font-bold whitespace-nowrap ${getCellColor(item, 'storeQty')}`}>
+                          {item.storeQty.toLocaleString()}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1 flex-shrink-0">
+                      <button
+                        onClick={() => openRowEdit(item)}
+                        className="p-1.5 rounded-lg bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 transition-colors"
+                        title="Edit Product"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        onClick={() => navigate('/products/barcode-labels', { state: { productId: item.id } })}
+                        className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition-colors"
+                        title="Print Barcode/Label"
+                      >
+                        <ScanLine className="w-3.5 h-3.5" />
+                      </button>
+                      {currentUser?.role === 'ADMIN' && (
+                        <button
+                          onClick={() => setDeleteTarget(item)}
+                          className="p-1.5 rounded-lg bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition-colors"
+                          title="Delete Product"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full min-w-[1300px]">
             <thead className={isDark ? 'bg-slate-800/80' : 'bg-slate-50'}>
               <tr>
@@ -941,12 +1175,12 @@ export const ProductTable: React.FC<ProductTableProps> = ({ items, setItems, onD
         </div>
 
         {/* ── ADVANCED PAGINATION ── */}
-        <div className={`flex items-center justify-between px-4 py-2.5 border-t ${isDark ? 'border-slate-700/40' : 'border-slate-200'}`}>
-          <div className="flex items-center gap-3">
-            <span className={`text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-              Showing {startItem}-{endItem} of {filteredItems.length}
+        <div className={`flex flex-wrap items-center justify-between gap-2 px-3 sm:px-4 py-2.5 border-t ${isDark ? 'border-slate-700/40' : 'border-slate-200'}`}>
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <span className={`text-[10px] whitespace-nowrap ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              Showing {filteredItems.length > 0 ? `${startItem}-${endItem}` : '0-0'} of {filteredItems.length}
             </span>
-            <div className={`flex items-center gap-1.5 text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            <div className={`flex items-center gap-1.5 text-[10px] whitespace-nowrap ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
               <span>Rows:</span>
               <select value={rowsPerPage} onChange={(e) => setRowsPerPage(Number(e.target.value))}
                 className={`px-1.5 py-0.5 text-[10px] border rounded transition-colors focus:outline-none focus:ring-1 focus:ring-orange-500/50 ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900'

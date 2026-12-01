@@ -504,9 +504,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       {isMobile && <MobileSidebar />}
 
       <div className={`transition-all duration-300 ${!isMobile ? (sidebarCollapsed ? 'ml-16' : 'ml-64') : 'ml-0'}`}>
-        <header className={`sticky top-0 z-40 h-16 border-b backdrop-blur-xl transition-colors duration-300 ${theme === 'dark' ? 'border-slate-800/50 bg-[#0a0f1a]/80' : 'border-slate-200 bg-white/80'}`}>
-          <div className="flex items-center justify-between h-full px-4 lg:px-6">
-            <div className="flex items-center gap-4 flex-1 max-w-lg">
+        <header className={`sticky top-0 z-40 h-14 sm:h-16 border-b backdrop-blur-xl transition-colors duration-300 ${theme === 'dark' ? 'border-slate-800/50 bg-[#0a0f1a]/80' : 'border-slate-200 bg-white/80'}`}>
+          <div className="flex items-center justify-between h-full px-2.5 sm:px-4 lg:px-6 gap-2">
+            <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0 sm:flex-1 sm:max-w-lg">
               {isMobile && (
                 <button onClick={() => setMobileSidebarOpen(true)} className={`p-2 rounded-xl transition-colors ${theme === 'dark' ? 'hover:bg-slate-800 text-slate-400' : 'hover:bg-slate-100 text-slate-600'}`}>
                   <Menu className="w-5 h-5" />
@@ -515,7 +515,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
               {/* Omnibox Search + Suggestion Dropdown */}
               <OmniboxDropdown />
             </div>
-            <div className="flex items-center gap-2 lg:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-3 flex-shrink-0">
               {/* Localized Clock Display */}
               <div className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl border ${theme === 'dark' ? 'bg-slate-800/50 border-slate-700/50 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
                 <Clock className="w-3.5 h-3.5 flex-shrink-0 opacity-60" />
@@ -525,18 +525,18 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
               {/* Shaa FM Live Radio — headless audio engine */}
               <Navbar />
 
-              <button onClick={toggleTheme} className={`relative p-2.5 rounded-xl border transition-all duration-300 ${theme === 'dark' ? 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-700/50' : 'bg-white border-slate-200 hover:bg-slate-50'}`} title={theme === 'dark' ? t('common.switchToLight') : t('common.switchToDark')}>
+              <button onClick={toggleTheme} className={`relative p-2 sm:p-2.5 rounded-xl border transition-all duration-300 ${theme === 'dark' ? 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-700/50' : 'bg-white border-slate-200 hover:bg-slate-50'}`} title={theme === 'dark' ? t('common.switchToLight') : t('common.switchToDark')}>
                 <Sun className={`w-4 h-4 text-amber-500 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ${theme === 'dark' ? 'opacity-0 rotate-90 scale-0' : 'opacity-100 rotate-0 scale-100'}`} />
                 <Moon className={`w-4 h-4 text-blue-400 transition-all duration-300 ${theme === 'dark' ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-0'}`} />
               </button>
               <LanguageSwitcher />
-              <button className={`relative p-2.5 rounded-xl border transition-all ${theme === 'dark' ? 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-700/50' : 'bg-white border-slate-200 hover:bg-slate-50'}`}>
+              <button className={`relative p-2 sm:p-2.5 rounded-xl border transition-all ${theme === 'dark' ? 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-700/50' : 'bg-white border-slate-200 hover:bg-slate-50'}`}>
                 <Bell className={`w-4 h-4 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`} />
-                {notificationCount > 0 && <span className="absolute -top-1 -right-1 w-5 h-5 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center shadow-lg">{notificationCount}</span>}
+                {notificationCount > 0 && <span className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 bg-gradient-to-r from-orange-500 to-rose-500 text-white text-[9px] sm:text-[10px] font-bold rounded-full flex items-center justify-center shadow-lg">{notificationCount}</span>}
               </button>
               <div className={`hidden lg:block w-px h-8 ${theme === 'dark' ? 'bg-slate-700' : 'bg-slate-200'}`} />
               <div className="relative">
-                <button onClick={(e) => { e.stopPropagation(); setProfileDropdownOpen(!profileDropdownOpen); }} className={`flex items-center gap-3 p-1.5 pr-3 rounded-xl border transition-all ${theme === 'dark' ? 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-700/50' : 'bg-white border-slate-200 hover:bg-slate-50'}`}>
+                <button onClick={(e) => { e.stopPropagation(); setProfileDropdownOpen(!profileDropdownOpen); }} className={`flex items-center gap-3 p-1 sm:p-1.5 lg:pr-3 rounded-xl border transition-all ${theme === 'dark' ? 'bg-slate-800/50 border-slate-700/50 hover:bg-slate-700/50' : 'bg-white border-slate-200 hover:bg-slate-50'}`}>
                   <div className="relative">
                     <div className="w-8 h-8 bg-gradient-to-br from-orange-500 to-rose-500 rounded-lg flex items-center justify-center"><User className="w-4 h-4 text-white" /></div>
                     <div className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-slate-900" />
@@ -578,7 +578,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           </div>
         </header>
 
-        <main className="relative p-4 lg:p-6 overflow-x-hidden">
+        <main className={`relative overflow-x-hidden ${isMobile && location.pathname === '/invoices/quick-checkout' ? 'p-0' : 'p-3 sm:p-4 lg:p-6'}`}>
           {children}
         </main>
       </div>

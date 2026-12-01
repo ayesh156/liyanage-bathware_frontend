@@ -66,7 +66,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className={`max-w-5xl max-h-[90vh] overflow-y-auto p-0 ${
+      <DialogContent className={`w-[calc(100vw-16px)] sm:w-full max-w-5xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col overflow-hidden p-0 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-700/50' : 'bg-white border-slate-200'
       }`}>
         <DialogHeader className="sr-only">
@@ -74,7 +74,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
           <DialogDescription>View complete invoice details and information</DialogDescription>
         </DialogHeader>
         {/* Header with gradient */}
-        <div className="bg-gradient-to-r from-blue-600 to-cyan-600 p-6 text-white">
+        <div className="bg-gradient-to-r from-blue-600 to-cyan-600 p-4 sm:p-6 text-white flex-shrink-0">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
@@ -89,7 +89,7 @@ export const InvoiceDetailModal: React.FC<InvoiceDetailModalProps> = ({
         </div>
 
         {/* Content */}
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-6 flex-1 overflow-y-auto min-h-0">
           {/* Status & Dates Row */}
           <div className="flex flex-wrap gap-4">
             <div className={`flex-1 min-w-[200px] rounded-xl p-4 border ${

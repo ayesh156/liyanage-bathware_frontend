@@ -80,30 +80,30 @@ export const Products: React.FC = () => {
             {t('products.description')}
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <button onClick={() => navigate('/products/barcode-labels')} className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium transition-all border text-xs ${isDark ? 'bg-slate-800 border-slate-700 text-indigo-400 hover:bg-slate-700' : 'bg-white border-slate-200 text-indigo-600 hover:bg-indigo-50 shadow-sm'}`}>
-            <ScanLine className="w-3.5 h-3.5" />
+        <div className="flex flex-wrap items-center gap-2">
+          <button onClick={() => navigate('/products/barcode-labels')} className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-medium transition-all border text-xs whitespace-nowrap ${isDark ? 'bg-slate-800 border-slate-700 text-indigo-400 hover:bg-slate-700' : 'bg-white border-slate-200 text-indigo-600 hover:bg-indigo-50 shadow-sm'}`}>
+            <ScanLine className="w-3.5 h-3.5 flex-shrink-0" />
             {t('barcodeLabels.labelsTrigger')}
           </button>
 
           {/* 🌟 [PACKAGE FEATURE] Package Modal එක open කරන Trigger Button එක */}
           <button
             onClick={() => setShowPackageModal(true)}
-            className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-lg font-medium transition-all shadow shadow-amber-500/20 text-xs"
+            className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white rounded-lg font-medium transition-all shadow shadow-amber-500/20 text-xs whitespace-nowrap"
           >
-            <Box className="w-3.5 h-3.5" />
+            <Box className="w-3.5 h-3.5 flex-shrink-0" />
             Create Package
           </button>
 
-          <button onClick={() => setShowAddModal(true)} className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white rounded-lg font-medium transition-all shadow shadow-orange-500/20 text-xs">
-            <Plus className="w-3.5 h-3.5" />
+          <button onClick={() => setShowAddModal(true)} className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-600 hover:to-rose-600 text-white rounded-lg font-medium transition-all shadow shadow-orange-500/20 text-xs whitespace-nowrap">
+            <Plus className="w-3.5 h-3.5 flex-shrink-0" />
             {t('products.addProduct')}
           </button>
         </div>
       </div>
 
       {/* Stats Cards */}
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-3">
         {[
           { label: 'Total Items', value: stats.total, icon: Box, color: 'blue' },
           { label: 'Low Stock', value: stats.lowStock, icon: AlertTriangle, color: 'yellow' },
@@ -112,14 +112,14 @@ export const Products: React.FC = () => {
         ].map((item, i) => {
           const Icon = item.icon;
           return (
-            <div key={i} className={`p-3 rounded-lg border ${isDark ? 'bg-slate-800/30 border-slate-700/50' : 'bg-white border-slate-200 shadow-sm'}`}>
-              <div className="flex items-center gap-2">
-                <div className={`w-8 h-8 bg-${item.color}-500/10 rounded-lg flex items-center justify-center`}>
+            <div key={i} className={`p-3 rounded-lg border min-w-0 ${isDark ? 'bg-slate-800/30 border-slate-700/50' : 'bg-white border-slate-200 shadow-sm'}`}>
+              <div className="flex items-center gap-2 min-w-0">
+                <div className={`w-8 h-8 flex-shrink-0 bg-${item.color}-500/10 rounded-lg flex items-center justify-center`}>
                   <Icon className={`w-4 h-4 text-${item.color}-400`} />
                 </div>
-                <div>
-                  <p className={`text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{item.value}</p>
-                  <p className={`text-[10px] ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{item.label}</p>
+                <div className="min-w-0">
+                  <p className={`text-base sm:text-lg font-bold whitespace-nowrap ${isDark ? 'text-white' : 'text-slate-900'}`}>{item.value}</p>
+                  <p className={`text-[10px] truncate ${isDark ? 'text-slate-500' : 'text-slate-500'}`}>{item.label}</p>
                 </div>
               </div>
             </div>

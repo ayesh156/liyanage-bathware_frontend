@@ -116,11 +116,11 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
       >
         {/* ── MODAL CONTAINER — locked to receipt width ── */}
         <div
-          className="relative w-full max-w-[400px] rounded-2xl border shadow-2xl animate-fade-in mx-2"
+          className="relative w-[calc(100vw-16px)] sm:w-full max-w-[400px] rounded-2xl border shadow-2xl animate-fade-in mx-2"
           style={{
             background: isDark ? '#1e293b' : '#f8fafc',
             borderColor: isDark ? 'rgba(51,65,85,0.5)' : '#e2e8f0',
-            maxHeight: '90vh',
+            maxHeight: '92dvh',
             display: 'flex',
             flexDirection: 'column',
           }}

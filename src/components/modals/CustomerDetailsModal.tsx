@@ -93,7 +93,7 @@ export const CustomerDetailsModal: React.FC<CustomerDetailsModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl max-h-[90vh] p-0 overflow-hidden bg-white dark:bg-slate-900 border-0 shadow-2xl flex flex-col">
+      <DialogContent className="w-[calc(100vw-16px)] sm:w-full max-w-2xl max-h-[92dvh] sm:max-h-[90vh] p-0 overflow-hidden bg-white dark:bg-slate-900 border-0 shadow-2xl flex flex-col">
         <DialogHeader className="sr-only">
           <DialogTitle>{customer.name}</DialogTitle>
           <DialogDescription>View customer details, statistics, and recent invoices</DialogDescription>

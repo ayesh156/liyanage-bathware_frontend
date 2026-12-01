@@ -2286,7 +2286,7 @@ export const QuickCheckout: React.FC = () => {
         <div className={`sticky top-0 z-30 w-full !m-0 flex flex-col gap-2 pt-2 pb-2.5 px-3.5 ${isDark ? 'bg-slate-900 border-b border-slate-800' : 'bg-white border-b border-slate-200 shadow-sm'}`}>
           
           {/* 1. Top Navbar (Title & Actions) */}
-          <div className="flex items-center justify-between px-3">
+          <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => navigate('/invoices')}
@@ -2335,7 +2335,7 @@ export const QuickCheckout: React.FC = () => {
           </div>
 
           {/* 2. Search Filters (Modern Mobile Pills/Chips) */}
-          <div className="px-3 flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar" style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}>
+          <div className="-mx-3.5 px-3.5 flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar" style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}>
             <style>{`.hide-scrollbar::-webkit-scrollbar { display: none; }`}</style>
             {[
               { id: 'barcode', label: 'Barcode', state: searchBarcode, setter: setSearchBarcode },
@@ -2968,155 +2968,6 @@ export const QuickCheckout: React.FC = () => {
                 <CheckCircle className="w-3.5 h-3.5 flex-shrink-0" />
                 <span className="truncate">{editInvoiceId ? t('quickCheckout.updateInvoice', 'Update Invoice') : t('quickCheckout.quickSave', 'Quick Save')}</span>
                 <span className="text-[10px] opacity-70 font-mono">F9</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* 🌟 [FIX: PERMANENT SOLID MOBILE BOTTOM BAR] Always visible, never cut off, 100% solid color */}
-        <div className={`fixed bottom-0 left-0 right-0 z-30 transition-all ${isDark ? 'bg-slate-900 border-t border-slate-800' : 'bg-white border-t border-slate-200 shadow-2xl'}`}>
-          <div className="flex justify-center pt-1.5 pb-0.5">
-            <div className={`w-8 h-1 rounded-full ${isDark ? 'bg-slate-700' : 'bg-slate-300'}`} />
-          </div>
-
-          <div className="px-3 pb-3 space-y-2">
-            {/* Live Bill Total & Savings Summary */}
-            <div className="flex items-center justify-between">
-              <div>
-                <span className={`text-[10px] font-bold uppercase tracking-wider ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                  {t('invoice.totalAmount', 'TOTAL AMOUNT')}
-                </span>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-xs font-bold text-amber-500">Rs.</span>
-                  <span className={`text-xl font-black font-mono ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                    {computedFinalTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                  </span>
-                </div>
-              </div>
-
-              {computedCustomerProfit > 0 && (
-                <div className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-right">
-                  <span className="text-[10px] font-bold text-emerald-500 block leading-tight">
-                    {t('quickCheckout.customerProfit', 'ලාභය')}: Rs. {computedCustomerProfit.toFixed(0)}
-                  </span>
-                  {computedDiscount > 0 && (
-                    <span className="text-[9px] text-red-400 font-mono">Dis: -Rs.{computedDiscount}</span>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Payment Method & Discount */}
-            <div className="grid grid-cols-12 gap-1.5">
-              <div className={`col-span-7 flex p-0.5 rounded-xl border ${isDark ? 'bg-slate-800 border-slate-700' : 'bg-slate-100 border-slate-200'}`}>
-                <button
-                  type="button"
-                  onClick={() => { setPaymentMethod('cash'); playBeep('add'); }}
-                  className={`flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    paymentMethod === 'cash'
-                      ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-sm'
-                      : isDark ? 'text-slate-400' : 'text-slate-600'
-                  }`}
-                >
-                  <Banknote className="w-3.5 h-3.5" />
-                  {t('invoice.cash', 'Cash')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => { setPaymentMethod('credit'); playBeep('add'); }}
-                  className={`flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    paymentMethod === 'credit'
-                      ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-sm'
-                      : isDark ? 'text-slate-400' : 'text-slate-600'
-                  }`}
-                >
-                  <CreditCard className="w-3.5 h-3.5" />
-                  {t('quickCheckout.credit', 'Credit')}
-                </button>
-              </div>
-
-              <div className={`col-span-5 flex items-center gap-1 px-2 rounded-xl border ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`}>
-                <Percent className={`w-3 h-3 flex-shrink-0 ${isDark ? 'text-slate-400' : 'text-slate-500'}`} />
-                <input
-                  ref={discountInputRef}
-                  type="number"
-                  inputMode="decimal"
-                  min="0"
-                  max={computedSubtotal}
-                  value={discount || ''}
-                  onChange={(e) => setDiscount(Math.max(0, parseFloat(e.target.value) || 0))}
-                  placeholder={t('quickCheckout.discount', 'Discount')}
-                  className="w-full py-1 text-xs font-bold bg-transparent focus:outline-none placeholder-slate-500"
-                />
-              </div>
-            </div>
-
-            {/* Received Amount & Change Badge */}
-            <div className="flex items-center gap-2">
-              <div className={`flex-1 flex items-center gap-2 px-3 py-1.5 rounded-xl border ${isDark ? 'bg-emerald-950/20 border-emerald-500/30 text-white' : 'bg-emerald-50/50 border-emerald-200 text-slate-900'}`}>
-                <Banknote className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                <input
-                  ref={receivedAmountInputRef}
-                  type="number"
-                  inputMode="decimal"
-                  min="0"
-                  value={receivedAmount || ''}
-                  onChange={(e) => setReceivedAmount(Math.max(0, parseFloat(e.target.value) || 0))}
-                  placeholder={t('invoice.receivedAmount', 'Received Amount')}
-                  className="w-full text-xs font-bold font-mono bg-transparent focus:outline-none placeholder-slate-400"
-                />
-              </div>
-
-              {receivedAmount > 0 && (
-                <div className={`px-2.5 py-1 rounded-xl border flex-shrink-0 text-right ${
-                  changeAmount >= 0 
-                    ? isDark ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400' : 'bg-emerald-100 border-emerald-300 text-emerald-800'
-                    : isDark ? 'bg-rose-500/15 border-rose-500/40 text-rose-400' : 'bg-rose-100 border-rose-300 text-rose-800'
-                }`}>
-                  <span className="text-[9px] font-bold block leading-none">
-                    {changeAmount >= 0 ? 'ඉතිරිය' : 'හිඟය'}
-                  </span>
-                  <span className="text-xs font-black font-mono whitespace-nowrap">
-                    Rs. {Math.abs(changeAmount).toLocaleString()}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Action Buttons: Print + Quick Save (F9) */}
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={handleCheckout}
-                disabled={items.length === 0 || isProcessing}
-                className={`py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] ${
-                  items.length > 0
-                    ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20'
-                    : isDark ? 'bg-slate-800 text-slate-600 cursor-not-allowed border border-slate-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                }`}
-              >
-                {isProcessing ? (
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                ) : (
-                  <>
-                    <Printer className="w-3.5 h-3.5" />
-                    <span>{editInvoiceId ? t('quickCheckout.updateAndPrint', 'Update & Print') : t('quickCheckout.checkoutAndPrint', 'Checkout & Print')}</span>
-                  </>
-                )}
-              </button>
-
-              <button
-                type="button"
-                onClick={editInvoiceId ? handleUpdateInvoice : handleQuickSave}
-                disabled={items.length === 0 || isProcessing}
-                className={`py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all active:scale-[0.98] ${
-                  items.length > 0
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20'
-                    : isDark ? 'bg-slate-800 text-slate-600 cursor-not-allowed border border-slate-700' : 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                }`}
-              >
-                <CheckCircle className="w-3.5 h-3.5" />
-                <span>{editInvoiceId ? t('quickCheckout.updateInvoice', 'Update Invoice') : t('quickCheckout.quickSave', 'Quick Save')}</span>
               </button>
             </div>
           </div>

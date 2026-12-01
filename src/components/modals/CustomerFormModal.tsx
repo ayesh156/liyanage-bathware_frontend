@@ -117,11 +117,11 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={handleDialogOpenChange}>
-      <DialogContent className={`sm:max-w-[460px] max-h-[90vh] overflow-y-auto ${
+      <DialogContent className={`w-[calc(100vw-16px)] sm:w-full sm:max-w-[460px] max-h-[92dvh] flex flex-col overflow-hidden p-0 ${
         isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
-        <form onSubmit={handleSubmit}>
-          <DialogHeader className="pb-2">
+        <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0 overflow-hidden">
+          <DialogHeader className={`px-4 sm:px-6 pt-4 sm:pt-5 pb-3 border-b flex-shrink-0 ${isDark ? 'border-slate-800' : 'border-slate-100'}`}>
             <DialogTitle className={`flex items-center gap-2 text-sm ${isDark ? 'text-white' : 'text-slate-900'}`}>
               <div className="p-1.5 rounded-lg bg-gradient-to-br from-orange-500 to-rose-500">
                 <User className="w-3.5 h-3.5 text-white" />
@@ -135,7 +135,7 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
             </DialogDescription>
           </DialogHeader>
 
-          <div className="grid gap-3 py-2">
+          <div className="grid gap-3 py-3 px-4 sm:px-6 flex-1 overflow-y-auto min-h-0">
             {/* Customer Name */}
             <div className="space-y-1">
               <Label htmlFor="name" className={`flex items-center gap-1.5 text-[11px] ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
@@ -265,7 +265,7 @@ export const CustomerFormModal: React.FC<CustomerFormModalProps> = ({
             </div>
           </div>
 
-          <DialogFooter className="pt-3 gap-1.5 sm:gap-1.5">
+          <DialogFooter className={`px-4 sm:px-6 py-3 border-t flex-shrink-0 gap-1.5 sm:gap-1.5 ${isDark ? 'border-slate-800 bg-slate-900' : 'border-slate-100 bg-white'}`}>
             <Button
               type="button"
               variant="outline"

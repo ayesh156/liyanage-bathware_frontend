@@ -439,7 +439,7 @@ export const CategoryProductsModal: React.FC<CategoryProductsModalProps> = ({ is
     <div className="fixed inset-0 z-[300] flex items-center justify-center">
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={handleClose} />
 
-      <div className={`relative w-[600px] max-w-[calc(100vw-16px)] mx-2 rounded-xl border shadow-2xl overflow-hidden animate-fade-in flex flex-col max-h-[85vh] ${
+      <div className={`relative w-[calc(100vw-16px)] sm:w-[600px] max-w-[600px] mx-2 rounded-xl border shadow-2xl overflow-hidden animate-fade-in flex flex-col max-h-[92dvh] sm:max-h-[85vh] ${
         isDark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'
       }`}>
         {/* HEADER */}

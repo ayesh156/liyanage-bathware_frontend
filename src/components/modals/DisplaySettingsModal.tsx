@@ -288,11 +288,11 @@ export const DisplaySettingsModal: React.FC<DisplaySettingsModalProps> = ({ isOp
       <div className="fixed inset-0 z-[300] bg-black/60 backdrop-blur-sm" />
 
       {/* Modal */}
-      <div className={`fixed z-[301] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl max-h-[85vh] rounded-2xl border shadow-2xl flex flex-col ${
+      <div className={`fixed z-[301] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100vw-16px)] sm:w-full max-w-2xl max-h-[92dvh] sm:max-h-[85vh] rounded-2xl border shadow-2xl flex flex-col overflow-hidden ${
         isDark ? 'bg-slate-800 border-slate-700/50' : 'bg-white border-slate-200'
       }`}>
         {/* Header */}
-        <div className={`flex items-center justify-between px-5 py-4 border-b flex-shrink-0 ${
+        <div className={`flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-b flex-shrink-0 ${
           isDark ? 'border-slate-700/60' : 'border-slate-100'
         }`}>
           <div className="flex items-center gap-3">
@@ -317,8 +317,8 @@ export const DisplaySettingsModal: React.FC<DisplaySettingsModalProps> = ({ isOp
         </div>
 
         {/* Toolbar */}
-        <div className={`px-5 py-3 border-b flex items-center gap-3 ${isDark ? 'border-slate-700/60' : 'border-slate-100'}`}>
-          <div className="relative flex-1 max-w-xs">
+        <div className={`px-3 sm:px-5 py-3 border-b flex flex-wrap items-center gap-2 sm:gap-3 flex-shrink-0 ${isDark ? 'border-slate-700/60' : 'border-slate-100'}`}>
+          <div className="relative flex-1 min-w-[140px] max-w-xs">
             <Search className={`absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 ${isDark ? 'text-slate-400' : 'text-slate-500'}`} />
             <input
               ref={searchRef}

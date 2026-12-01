@@ -511,23 +511,23 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({ isOpen, onCl
       )}
 
       {/* Parent modal - z-40 */}
-      <div className="fixed inset-0 z-40 flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-40 flex items-center justify-center p-2 sm:p-4">
         <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
-        <div ref={modalRef} onKeyDown={handleKeyDownEvent} className={`relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl border shadow-2xl animate-slide-in ${isDark ? 'bg-slate-800 border-slate-700/50' : 'bg-white border-slate-200'}`}>
+        <div ref={modalRef} onKeyDown={handleKeyDownEvent} className={`relative w-[calc(100vw-16px)] sm:w-full max-w-4xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col overflow-hidden rounded-2xl border shadow-2xl animate-slide-in ${isDark ? 'bg-slate-800 border-slate-700/50' : 'bg-white border-slate-200'}`}>
           {/* Header */}
-          <div className={`sticky top-0 z-10 flex items-center justify-between px-5 py-3 border-b backdrop-blur-xl ${isDark ? 'bg-slate-800/90 border-slate-700/50' : 'bg-white/90 border-slate-200'}`}>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-rose-500 flex items-center justify-center"><Package className="w-4 h-4 text-white" /></div>
-              <div>
-                <h2 className={`text-sm font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{t(titleKey)}</h2>
-                <p className={`text-[10px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{t(subtitleKey)}</p>
+          <div className={`flex-shrink-0 z-10 flex items-center justify-between px-4 sm:px-5 py-3 border-b backdrop-blur-xl ${isDark ? 'bg-slate-800/90 border-slate-700/50' : 'bg-white/90 border-slate-200'}`}>
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-rose-500 flex items-center justify-center flex-shrink-0"><Package className="w-4 h-4 text-white" /></div>
+              <div className="min-w-0">
+                <h2 className={`text-sm font-bold truncate ${isDark ? 'text-white' : 'text-slate-900'}`}>{t(titleKey)}</h2>
+                <p className={`text-[10px] truncate ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{t(subtitleKey)}</p>
               </div>
             </div>
-            <button onClick={onClose} className={`p-1.5 rounded-lg transition-colors ${isDark ? 'text-slate-400 hover:text-white hover:bg-slate-700' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'}`}><X className="w-4 h-4" /></button>
+            <button onClick={onClose} className={`p-1.5 rounded-lg flex-shrink-0 transition-colors ${isDark ? 'text-slate-400 hover:text-white hover:bg-slate-700' : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'}`}><X className="w-4 h-4" /></button>
           </div>
 
           {/* Body */}
-          <div className="p-5">
+          <div className="p-4 sm:p-5 flex-1 overflow-y-auto min-h-0">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {/* Search Key */}
               <div className="lg:col-span-2">
@@ -639,12 +639,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({ isOpen, onCl
           </div>
 
           {/* Footer */}
-          <div className={`sticky bottom-0 flex items-center justify-between px-5 py-3 border-t backdrop-blur-xl ${isDark ? 'bg-slate-800/90 border-slate-700/50' : 'bg-white/90 border-slate-200'}`}>
-            <div className="flex items-center gap-2">
+          <div className={`flex-shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-t backdrop-blur-xl ${isDark ? 'bg-slate-800/90 border-slate-700/50' : 'bg-white/90 border-slate-200'}`}>
+            <div className="hidden sm:flex items-center gap-2">
               <kbd className={`hidden md:inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-mono rounded ${isDark ? 'bg-slate-700 text-slate-400' : 'bg-slate-200 text-slate-500'}`}><span className="text-[9px]">⌘</span> Enter</kbd>
               <span className={`text-[10px] ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>{t('addProductModal.toSave')}</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 ml-auto">
               <button onClick={onClose} className={`px-4 py-2 text-xs font-medium rounded-lg transition-colors ${isDark ? 'text-slate-300 hover:bg-slate-700' : 'text-slate-600 hover:bg-slate-100'}`}>{t('addProductModal.cancel')}</button>
             <button
               onClick={handleSubmit}
