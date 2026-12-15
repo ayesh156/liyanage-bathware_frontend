@@ -599,6 +599,10 @@ export const translations = {
       allPaymentTypes: 'All Payment Types',
       supplierPaymentHelp: 'How was this product purchased from the supplier?',
       supplierPaymentWarning: 'Please select the supplier payment type',
+      totalItems: 'Total Items',
+      inventoryValue: 'Inventory Value',
+      croreValue: '{{value}} Crore',
+      croresValue: '{{value}} Crores',
     },
     // Brands
     brands: {
@@ -1790,6 +1794,10 @@ newCustomer: 'New Customer',
       allPaymentTypes: 'සියලු ගෙවීම් ක්‍රම',
       supplierPaymentHelp: 'මෙම නිෂ්පාදනය සැපයුම්කරුගෙන් මිලදී ගත්තේ කෙසේද?',
       supplierPaymentWarning: 'කරුණාකර සැපයුම්කරු ගෙවීම් වර්ගය තෝරන්න',
+      totalItems: 'මුළු අයිතම',
+      inventoryValue: 'තොග වටිනාකම',
+      croreValue: 'කෝටි {{value}}',
+      croresValue: 'කෝටි {{value}}',
     },
     // Brands
     brands: {
