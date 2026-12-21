@@ -33,6 +33,7 @@ import { useCatalog } from '../contexts/CatalogContext';
 import api from '../lib/api';
 import { InventoryProduct } from '../types';
 import { formatShortProductId, encodeCostToCipher } from '../lib/utils';
+import { BRAND } from '../config/brand';
 import {
   ArrowLeft,
   Printer,
@@ -95,7 +96,7 @@ interface StickerData {
 }
 
 const DEFAULT_CONFIG: LabelConfig = {
-  storeId: 'LHD@WBS',
+  storeId: `${BRAND.cipherPrefix}@WBS`,
 };
 
 // ============================================================================

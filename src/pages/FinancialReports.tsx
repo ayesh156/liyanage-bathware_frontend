@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useTheme } from '../contexts/ThemeContext';
 import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '../hooks/use-mobile';
+import { BRAND } from '../config/brand';
 import { 
   TrendingUp, TrendingDown, DollarSign, Calendar, Download, 
   FileText, ArrowUpRight, ArrowDownRight,
@@ -642,8 +643,8 @@ export const FinancialReports: React.FC = () => {
               <div class="logo-section">
                 <div class="logo">🔧</div>
                 <div class="company-info">
-                  <div class="company-name">Liyanage Hardware</div>
-                  <div class="company-tagline">Hardware & Construction Materials</div>
+                  <div class="company-name">${BRAND.name}</div>
+                  <div class="company-tagline">${BRAND.tagline}</div>
                 </div>
               </div>
               <div class="report-title">${reportTitle}</div>
@@ -737,7 +738,7 @@ export const FinancialReports: React.FC = () => {
                 })}
               </div>
               <div class="footer-right">
-                Liyanage Hardware Financial Management System
+                ${BRAND.name} Financial Management System
               </div>
             </div>
           </div>

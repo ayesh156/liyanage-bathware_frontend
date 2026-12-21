@@ -48,7 +48,7 @@ function reloadOnceForVersion(targetVersion: string): void {
  * cleanly when a newer deployment is detected.
  */
 export async function checkAppVersion(force = false): Promise<void> {
-  if (import.meta.env.DEV) return;
+  if (import.meta.env.DEV || import.meta.env.VITE_DEMO_MODE === 'true') return;
 
   const now = Date.now();
   if (!force && now - lastCheckAt < CHECK_THROTTLE_MS) {
@@ -93,7 +93,7 @@ export async function checkAppVersion(force = false): Promise<void> {
  * so installed PWAs and open tabs pick up new deployments automatically.
  */
 export function initAppVersionSync(): void {
-  if (import.meta.env.DEV || listenersRegistered) return;
+  if (import.meta.env.DEV || import.meta.env.VITE_DEMO_MODE === 'true' || listenersRegistered) return;
   listenersRegistered = true;
 
   void checkAppVersion(true);

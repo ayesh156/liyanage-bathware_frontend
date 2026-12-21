@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useTheme } from '../contexts/ThemeContext';
+import { BRAND } from '../config/brand';
 import { useIsMobile } from '../hooks/use-mobile';
 import {
   HelpCircle,
@@ -104,7 +105,7 @@ export const Help: React.FC = () => {
   });
 
   const quickLinks = [
-    { title: 'Getting Started Guide', icon: Book, description: 'Learn the basics of Liyanage Hardware' },
+    { title: 'Getting Started Guide', icon: Book, description: `Learn the basics of ${BRAND.name}` },
     { title: 'Video Tutorials', icon: Video, description: 'Watch step-by-step tutorials' },
     { title: 'Documentation', icon: FileText, description: 'Detailed feature documentation' }
   ];
@@ -120,7 +121,7 @@ export const Help: React.FC = () => {
           Help Center
         </h1>
         <p className={`mt-2 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
-          Find answers to common questions and learn how to use Liyanage Hardware
+          Find answers to common questions and learn how to use {BRAND.name}
         </p>
       </div>
 
@@ -254,7 +255,7 @@ export const Help: React.FC = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <a
-            href="mailto:info@liyanage.lk"
+            href={`mailto:${BRAND.email}`}
             className={`flex items-center gap-3 p-4 rounded-xl border transition-all hover:border-orange-500/50 ${
               theme === 'dark'
                 ? 'bg-slate-800/50 border-slate-700'
@@ -266,12 +267,12 @@ export const Help: React.FC = () => {
             </div>
             <div>
               <p className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Email Support</p>
-              <p className={`text-sm ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>info@liyanage.lk</p>
+              <p className={`text-sm ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>{BRAND.email}</p>
             </div>
           </a>
 
           <a
-            href="tel:+94112345678"
+            href={`tel:${BRAND.phone}`}
             className={`flex items-center gap-3 p-4 rounded-xl border transition-all hover:border-orange-500/50 ${
               theme === 'dark'
                 ? 'bg-slate-800/50 border-slate-700'
@@ -283,7 +284,7 @@ export const Help: React.FC = () => {
             </div>
             <div>
               <p className={`font-medium ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Phone Support</p>
-              <p className={`text-sm ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>+94 11 234 5678</p>
+              <p className={`text-sm ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>{BRAND.phone}</p>
             </div>
           </a>
 

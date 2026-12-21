@@ -60,7 +60,14 @@ const AppContent = () => {
     <>
       <AuthProvider>
         <CatalogProvider>
-        <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <BrowserRouter
+          basename={
+            import.meta.env.VITE_DEMO_MODE === 'true'
+              ? (import.meta.env.VITE_DEMO_SUBPATH || '/demo/bathware-pos').replace(/\/$/, '')
+              : undefined
+          }
+          future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+        >
           <Suspense fallback={<div className="flex items-center justify-center h-screen bg-[#0a0f1a] text-slate-400">Loading...</div>}>
             <Routes>
               {/* Public Login Route */}

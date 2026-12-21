@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
 import { Invoice, Customer } from '../types/index';
+import { BRAND } from '../config/brand';
 
 interface PrintableInvoiceProps {
   invoice: Invoice;
@@ -397,13 +398,13 @@ export const PrintableInvoice = forwardRef<HTMLDivElement, PrintableInvoiceProps
         {/* Header */}
         <div className="invoice-header">
           <div className="company-info">
-            <h1>Liyanage Hardware</h1>
-            <div className="tagline">Professional Hardware Solutions</div>
+            <h1>{BRAND.name}</h1>
+            <div className="tagline">{BRAND.tagline}</div>
             <div className="details">
-              No. 45, Galle Road, Colombo 03, Sri Lanka<br />
-              Tel: +94 11 234 5678 | Mobile: +94 77 123 4567<br />
-              Email: billing@liyanage.lk<br />
-              Web: www.liyanage.lk
+              {BRAND.address}<br />
+              Tel: {BRAND.phone}<br />
+              Email: {BRAND.email}<br />
+              Web: {BRAND.website}
             </div>
           </div>
           <div className="invoice-title">
@@ -539,7 +540,7 @@ export const PrintableInvoice = forwardRef<HTMLDivElement, PrintableInvoiceProps
             <li>Payment is due within 30 days of invoice date.</li>
             <li>Please include invoice number with your payment.</li>
             <li>Late payments may incur additional charges.</li>
-            <li>Goods remain property of Liyanage Hardware until full payment is received.</li>
+            <li>Goods remain property of {BRAND.name} until full payment is received.</li>
           </ul>
         </div>
 
@@ -547,7 +548,7 @@ export const PrintableInvoice = forwardRef<HTMLDivElement, PrintableInvoiceProps
         <div className="footer">
           <div className="thank-you">Thank you for your business!</div>
           <div className="contact">
-            Questions? Contact us at <a href="mailto:info@liyanage.lk">info@liyanage.lk</a> or call <a href="tel:+94112345678">+94 11 234 5678</a>
+            Questions? Contact us at <a href={`mailto:${BRAND.email}`}>{BRAND.email}</a> or call <a href={`tel:${BRAND.phone}`}>{BRAND.phone}</a>
           </div>
           <div className="tagline-footer">
             Quality Products • Fast Delivery • Customer Satisfaction Guaranteed

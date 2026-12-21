@@ -29,16 +29,51 @@ export const useAuth = (): AuthContextType => {
   return context;
 };
 
+const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true';
+
+const DEMO_ADMIN_USER: AuthUser = {
+  id: 1,
+  name: 'Demo Admin',
+  email: 'admin@aquacraft.lk',
+  role: 'ADMIN',
+  username: 'admin',
+};
+
+const DEMO_TOKEN = 'demo-jwt-admin-session';
+
+function ensureDemoSession(): { user: AuthUser; token: string } {
+  if (!sessionStorage.getItem('auth_token')) {
+    sessionStorage.setItem('auth_token', DEMO_TOKEN);
+  }
+  if (!sessionStorage.getItem('auth_user')) {
+    sessionStorage.setItem('auth_user', JSON.stringify(DEMO_ADMIN_USER));
+  }
+  return {
+    token: sessionStorage.getItem('auth_token') || DEMO_TOKEN,
+    user: JSON.parse(sessionStorage.getItem('auth_user') || 'null') || DEMO_ADMIN_USER,
+  };
+}
+
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    if (isDemoMode) {
+      ensureDemoSession();
+      return true;
+    }
     return sessionStorage.getItem('auth_token') !== null;
   });
-  const [isInitializing, setIsInitializing] = useState(true);
+  const [isInitializing, setIsInitializing] = useState(!isDemoMode);
   const [user, setUser] = useState<AuthUser | null>(() => {
+    if (isDemoMode) {
+      return ensureDemoSession().user;
+    }
     const stored = sessionStorage.getItem('auth_user');
     return stored ? JSON.parse(stored) : null;
   });
   const [token, setToken] = useState<string | null>(() => {
+    if (isDemoMode) {
+      return ensureDemoSession().token;
+    }
     return sessionStorage.getItem('auth_token');
   });
 
@@ -47,6 +82,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
    * by calling GET /api/auth/me. If the token is invalid, force logout.
    */
   useEffect(() => {
+    if (isDemoMode) {
+      setIsInitializing(false);
+      return;
+    }
     const validateSession = async () => {
       const storedToken = sessionStorage.getItem('auth_token');
       if (!storedToken) {

@@ -1,6 +1,7 @@
 import { Invoice, Customer, InvoiceItem } from '../../types/index';
 import { translateToSinhala, getInvoiceHeaderSinhala } from '../../lib/sinhalaTranslator';
 import { generateReceiptHTML } from '../../lib/receiptGenerator';
+import { BRAND } from '../../config/brand';
 
 // Extended invoice item type for discounts and quick add
 interface ExtendedInvoiceItem extends InvoiceItem {
@@ -96,10 +97,10 @@ const generatePrintContentA5 = (invoice: Invoice, customer?: Customer | null): s
         <div style="width: 136mm; max-width: 100%; padding: 3px; margin: 0 auto; background: white; position: relative; font-family: 'Inter', sans-serif; font-size: 15px; color: #000; box-sizing: border-box;">
           <!-- Header — Clean centered logo, no text redundancy -->
           <div style="display: flex; flex-direction: column; align-items: center; padding-bottom: 12px; border-bottom: 2px solid #000; margin-bottom: 12px;">
-            <img src="/inv_logo.jpg" alt="" style="width: 150px; height: auto; display: block; margin-bottom: 8px;" />
+            <img src="${BRAND.receiptLogoUrl}" alt="${BRAND.logoAlt}" style="width: ${BRAND.isDemo ? '64px' : '150px'}; height: auto; display: block; margin-bottom: 8px; border-radius: ${BRAND.isDemo ? '12px' : '0'};" />
             <div style="display: flex; justify-content: space-between; width: 100%; align-items: flex-start; margin-top: 4px;">
               <div style="text-align: left;">
-                <p style="font-size: 13px; color: #333; line-height: 1.5;">Hakmana Rd, Deiyandara<br/>Tel: 0705237647 / 0702629352 | info@liyanage.lk</p>
+                <p style="font-size: 13px; color: #333; line-height: 1.5;">${BRAND.address}<br/>Tel: ${BRAND.phone} | ${BRAND.email}</p>
               </div>
               <div style="text-align: right;">
                 <h2 style="font-size: 28px; font-weight: 800; color: #000; letter-spacing: 1px; white-space: nowrap;">INVOICE</h2>
@@ -432,21 +433,21 @@ const generate80mmReceiptContent = (invoice: Invoice, customer?: Customer | null
       <body>
         <div class="receipt-container" style="width: 76mm; max-width: 100%; padding: 2px; margin: 0 auto; background: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; font-weight: 700; color: #000000;">
           
-          <!-- ═══ HEADER - Centered inv_logo.png + Sinhala Brand Title ═══ -->
+          <!-- ═══ HEADER - Centered logo + Sinhala Brand Title ═══ -->
           <div style="text-align: center; padding-bottom: 2px; border-bottom: 2px double #000;">
-            <img src="/inv_logo.png" alt="" style="width: 100px; height: auto; display: block; margin: 0 auto;" />
+            <img src="${BRAND.receiptLogoUrl}" alt="${BRAND.logoAlt}" style="width: ${BRAND.isDemo ? '56px' : '100px'}; height: auto; display: block; margin: 0 auto; border-radius: ${BRAND.isDemo ? '12px' : '0'};" />
             <div style="text-align: center; margin: 6px 0 4px 0; border-bottom: 1px solid #000000; padding-bottom: 4px;">
               <h1 
                 class="true-fm-font-branding"
-                style="font-size: 28px; letter-spacing: 0.1px; color: #000000; line-height: 1.1; margin: 0; padding: 2px 0;"
+                style="font-size: ${BRAND.isDemo ? '20px' : '28px'}; letter-spacing: 0.1px; color: #000000; line-height: 1.1; margin: 0; padding: 2px 0;"
               >
-                ලියනගේ බාත්වෙයාර්
+                ${BRAND.nameSinhala}
               </h1>
             </div>
             <div style="font-size: 11px; font-weight: 700; color: #000000; margin-top: 3px; line-height: 1.4;">
-              හක්මන පාර, දෙයියන්දර<br/>
-              දුරකථන: 0705237647 / 0702629352<br/>
-              Email: liyanagehardware1986@gmail.com
+              ${BRAND.addressSinhala}<br/>
+              දුරකථන: ${BRAND.phone}<br/>
+              Email: ${BRAND.email}
             </div>
           </div>
 

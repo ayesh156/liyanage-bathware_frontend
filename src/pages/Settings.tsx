@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useIsMobile } from '../hooks/use-mobile';
 import { useAuth } from '../contexts/AuthContext';
 import api from '../lib/api';
+import { BRAND } from '../config/brand';
 import {
   Settings as SettingsIcon,
   Building2,
@@ -140,14 +141,14 @@ export const Settings: React.FC = () => {
 
   // Business Settings
   const [businessSettings, setBusinessSettings] = useState<BusinessSettings>({
-    businessName: 'Liyanage Bathware',
-    businessNameSinhala: 'ලියනගේ බාත්වෙයාර්',
-    tagline: 'Quality Building Materials',
-    address: 'Hakmana Rd, Deiyandara',
-    phone: '0705237647',
-    phone2: '0702629352',
-    email: 'info@liyanage.lk',
-    website: 'www.liyanage.lk',
+    businessName: BRAND.name,
+    businessNameSinhala: BRAND.nameSinhala,
+    tagline: BRAND.tagline,
+    address: BRAND.address,
+    phone: BRAND.phone,
+    phone2: '',
+    email: BRAND.email,
+    website: BRAND.website,
     registrationNo: 'PV00012345',
     taxNo: '123456789-7000'
   });

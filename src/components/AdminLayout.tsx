@@ -4,9 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
 import { useAuth } from '../contexts/AuthContext';
 import { api } from '../lib/api';
+import { BRAND } from '../config/brand';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { SidebarTooltip } from './SidebarTooltip';
 import { Navbar } from './layout/Navbar';
+import { DemoBanner } from './DemoBanner';
 import { 
   Package, FileText, Users, LayoutDashboard, Settings, LogOut,
   Moon, Sun, Menu, X, ChevronLeft, ChevronRight, Bell, Search,
@@ -302,7 +304,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   // ── Sidebar ──
   const Sidebar = () => (
     <aside 
-      className={`fixed left-0 top-0 z-40 h-screen ${sidebarWidth} transition-all duration-300 ease-in-out ${
+      style={{
+        top: 'var(--demo-banner-height, 0px)',
+        height: 'calc(100vh - var(--demo-banner-height, 0px))',
+      }}
+      className={`fixed left-0 z-40 ${sidebarWidth} transition-all duration-300 ease-in-out ${
         theme === 'dark' 
           ? 'bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-r border-slate-800/50' 
           : 'bg-gradient-to-b from-white via-white to-slate-50 border-r border-slate-200 shadow-xl'
@@ -313,13 +319,13 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           <div className="relative flex-shrink-0">
             <div className="absolute inset-0 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl blur-lg opacity-50 group-hover:opacity-75 transition-opacity" />
             <div className="relative w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg overflow-hidden">
-              <img src="/logo.jpg" alt="Liyanage Hardware" className="w-full h-full object-cover" />
+              <img src={BRAND.logoUrl} alt={BRAND.name} className="w-full h-full object-cover" />
             </div>
           </div>
           {!sidebarCollapsed && (
             <div className="flex flex-col overflow-hidden">
               <span className={`text-base font-bold whitespace-nowrap ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
-                Liyanage<span className="text-amber-500"> Hardware</span>
+                {BRAND.namePrefix}<span className="text-amber-500"> {BRAND.nameHighlight}</span>
               </span>
               <span className={`text-[9px] -mt-0.5 tracking-wider uppercase whitespace-nowrap ${theme === 'dark' ? 'text-slate-500' : 'text-slate-400'}`}>
                 {t('sidebar.adminPanel')}
@@ -444,7 +450,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         onClick={() => setMobileSidebarOpen(false)}
       />
       <aside 
-        className={`fixed left-0 top-0 z-50 h-screen w-72 transition-transform duration-300 ease-in-out ${
+        style={{
+          top: 'var(--demo-banner-height, 0px)',
+          height: 'calc(100vh - var(--demo-banner-height, 0px))',
+        }}
+        className={`fixed left-0 z-50 w-72 transition-transform duration-300 ease-in-out ${
           mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
         } ${theme === 'dark' ? 'bg-gradient-to-b from-slate-900 via-slate-900 to-slate-950 border-r border-slate-800/50' : 'bg-gradient-to-b from-white via-white to-slate-50 border-r border-slate-200 shadow-2xl'}`}
       >
@@ -455,12 +465,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           <Link to="/" className="flex items-center gap-3">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-br from-orange-500 to-rose-500 rounded-xl blur-lg opacity-50" />
-              <div className="relative w-10 h-10 bg-gradient-to-br from-orange-500 to-rose-600 rounded-xl flex items-center justify-center shadow-lg">
-                <Package className="w-5 h-5 text-white" />
+              <div className="relative w-10 h-10 bg-gradient-to-br from-orange-500 to-rose-600 rounded-xl flex items-center justify-center shadow-lg overflow-hidden">
+                <img src={BRAND.logoUrl} alt={BRAND.name} className="w-full h-full object-cover" />
               </div>
             </div>
             <div className="flex flex-col">
-              <span className={`text-lg font-bold ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Hardware<span className="text-orange-500">Pro</span></span>
+              <span className={`text-lg font-bold ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>{BRAND.namePrefix}<span className="text-orange-500"> {BRAND.nameHighlight}</span></span>
               <span className={`text-[10px] -mt-0.5 tracking-wider uppercase ${theme === 'dark' ? 'text-slate-500' : 'text-slate-400'}`}>{t('sidebar.adminPanel')}</span>
             </div>
           </Link>
@@ -494,6 +504,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
   return (
     <div className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'bg-[#0a0f1a]' : 'bg-slate-100'}`}>
+      <DemoBanner />
       <div className={`fixed inset-0 overflow-hidden pointer-events-none transition-opacity duration-300 ${theme === 'dark' ? 'opacity-100' : 'opacity-0'}`}>
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-orange-500/5 rounded-full blur-[120px]" />
         <div className="absolute top-1/2 -left-40 w-80 h-80 bg-purple-500/5 rounded-full blur-[100px]" />
@@ -503,8 +514,14 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       {!isMobile && <Sidebar />}
       {isMobile && <MobileSidebar />}
 
-      <div className={`transition-all duration-300 ${!isMobile ? (sidebarCollapsed ? 'ml-16' : 'ml-64') : 'ml-0'}`}>
-        <header className={`sticky top-0 z-40 h-14 sm:h-16 border-b backdrop-blur-xl transition-colors duration-300 ${theme === 'dark' ? 'border-slate-800/50 bg-[#0a0f1a]/80' : 'border-slate-200 bg-white/80'}`}>
+      <div
+        style={{ paddingTop: 'var(--demo-banner-height, 0px)' }}
+        className={`transition-all duration-300 ${!isMobile ? (sidebarCollapsed ? 'ml-16' : 'ml-64') : 'ml-0'}`}
+      >
+        <header
+          style={{ top: 'var(--demo-banner-height, 0px)' }}
+          className={`sticky z-40 h-14 sm:h-16 border-b backdrop-blur-xl transition-colors duration-300 ${theme === 'dark' ? 'border-slate-800/50 bg-[#0a0f1a]/80' : 'border-slate-200 bg-white/80'}`}
+        >
           <div className="flex items-center justify-between h-full px-2.5 sm:px-4 lg:px-6 gap-2">
             <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0 sm:flex-1 sm:max-w-lg">
               {isMobile && (
@@ -543,7 +560,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                   </div>
                   <div className="hidden lg:block text-left">
                     <p className={`text-sm font-medium ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>{user?.name || user?.username || 'User'}</p>
-                    <p className={`text-xs ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>{user?.email || user?.username || 'user@liyanage.lk'}</p>
+                    <p className={`text-xs ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>{user?.email || user?.username || BRAND.email}</p>
                   </div>
                   <ChevronDown className={`hidden lg:block w-4 h-4 transition-transform ${profileDropdownOpen ? 'rotate-180' : ''} ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`} />
                 </button>
@@ -551,7 +568,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                   <div className={`absolute right-0 top-full mt-2 w-56 rounded-xl border shadow-2xl overflow-hidden ${theme === 'dark' ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-200'}`}>
                     <div className={`px-4 py-3 border-b ${theme === 'dark' ? 'border-slate-700' : 'border-slate-100'}`}>
                       <p className={`text-sm font-medium ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>{user?.name || user?.username || 'User'}</p>
-                      <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>{user?.email || user?.username || 'user@liyanage.lk'}</p>
+                      <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>{user?.email || user?.username || BRAND.email}</p>
                     </div>
                     <div className="py-1">
                       <button className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${theme === 'dark' ? 'text-slate-300 hover:bg-slate-700/50' : 'text-slate-700 hover:bg-slate-50'}`}><User className="w-4 h-4" />{t('header.profileSettings')}</button>

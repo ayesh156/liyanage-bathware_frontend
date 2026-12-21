@@ -85,6 +85,12 @@ async function request<T>(endpoint: string, options: ApiOptions = {}): Promise<T
     retry: shouldRetry = true,
   } = options;
 
+  // Intercept all API calls in standalone demo mode (zero backend requests)
+  if (import.meta.env.VITE_DEMO_MODE === 'true') {
+    const { handleDemoRequest } = await import('../demo/mockApi');
+    return handleDemoRequest<T>(method, endpoint, { body, params, fullResponse });
+  }
+
   let url = `${API_BASE}${endpoint}`;
   if (params) {
     const searchParams = new URLSearchParams();

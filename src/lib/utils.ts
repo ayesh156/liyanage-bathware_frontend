@@ -60,8 +60,10 @@ export function formatShortProductId(id: string): string {
  *   1→A, 2→W, 3→D, 4→O, 5→B, 6→R, 7→U, 8→S, 9→I, 0→K
  * Returns "LHD@[cipher]" format. Falls back to "LHD@" on invalid input.
  */
+import { BRAND } from '../config/brand';
+
 export function encodeCostToCipher(cost: number): string {
-  if (cost === undefined || cost === null || isNaN(cost)) return 'LHD@';
+  if (cost === undefined || cost === null || isNaN(cost)) return `${BRAND.cipherPrefix}@`;
   
   const map: Record<string, string> = {
     '1': 'A', '2': 'W', '3': 'D', '4': 'O', '5': 'B',
@@ -71,7 +73,7 @@ export function encodeCostToCipher(cost: number): string {
   const digits = Math.round(cost).toString();
   const cipher = digits.split('').map(d => map[d] || '').join('');
   
-  return `LHD@${cipher}`;
+  return `${BRAND.cipherPrefix}@${cipher}`;
 }
 
 export function flattenProducts(products: Product[]): FlattenedProduct[] {

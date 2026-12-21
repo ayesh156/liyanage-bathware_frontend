@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { BRAND } from '../config/brand';
 import { Zap, Eye, EyeOff, Shield, BarChart3 } from 'lucide-react';
 
 export const Login: React.FC = () => {
@@ -51,15 +52,15 @@ export const Login: React.FC = () => {
         {/* Logo & Title */}
         <div className="text-center mb-8">
           <img
-            src="/logo.jpg"
-            alt="Liyanage Bathware"
+            src={BRAND.logoUrl}
+            alt={BRAND.name}
             className="w-20 h-20 rounded-lg shadow-lg mx-auto mb-4 object-cover"
           />
           <h1 className="text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 font-sans">
-            Liyanage<span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400"> Bathware</span>
+            {BRAND.namePrefix}<span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-400"> {BRAND.nameHighlight}</span>
           </h1>
           <p className="text-slate-400 mt-2 text-sm">
-            Enterprise Bathware POS System
+            {BRAND.tagline}
           </p>
         </div>
 

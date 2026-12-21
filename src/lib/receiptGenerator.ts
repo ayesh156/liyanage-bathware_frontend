@@ -1,5 +1,6 @@
 import { Invoice, Customer } from '../types/index';
 import { translateToSinhala } from './sinhalaTranslator';
+import { BRAND } from '../config/brand';
 
 /**
  * Format price: show no decimals for whole numbers, keep 2 decimals for fractional.
@@ -284,14 +285,14 @@ export const generateReceiptHTML = (
 
   <!-- HEADER -->
   <div style="text-align:center;padding-bottom:4px;border-bottom:2px double #000;">
-    <img src="/inv_logo.png" alt="" style="width:90px;height:auto;display:block;margin:0 auto;"/>
+    <img src="${BRAND.receiptLogoUrl}" alt="${BRAND.logoAlt}" style="width:${BRAND.isDemo ? '56px' : '90px'};height:auto;display:block;margin:0 auto;border-radius:${BRAND.isDemo ? '12px' : '0'};"/>
     <div style="margin:5px 0 3px;border-bottom:1px solid #000;padding-bottom:3px;">
-      <div style="font-size:24px;font-weight:900;color:#000;line-height:1.1;">ලියනගේ බාත්වෙයාර්</div>
+      <div style="font-size:${BRAND.isDemo ? '19px' : '24px'};font-weight:900;color:#000;line-height:1.15;">${language === 'en' ? BRAND.name : BRAND.nameSinhala}</div>
     </div>
-    <div style="font-size:14px;font-weight:800;color:#000;line-height:1.5;">
-      හක්මන පාර, දෙයියන්දර<br/>
-      දුරකථන: 070-5237647 / 070-2629352<br/>
-      Email: liyanagehardware1986@gmail.com
+    <div style="font-size:13px;font-weight:800;color:#000;line-height:1.5;">
+      ${language === 'en' ? BRAND.address : BRAND.addressSinhala}<br/>
+      ${language === 'en' ? 'Tel' : 'දුරකථන'}: ${BRAND.phone}<br/>
+      Email: ${BRAND.email}
     </div>
   </div>
 
@@ -407,7 +408,7 @@ export const generateReceiptHTML = (
   <div style="text-align:center;padding-top:6px;border-top:2px dashed #000;">
     <div style="font-size:14px;font-weight:800;">ස්තූතියි නැවත එන්න !</div>
     <div style="margin:4px 0;border-top:1px solid #000;"></div>
-    <div style="font-size:12px;font-weight:700;letter-spacing:0.3px;">Software by nebulainfinite - 078 3233 760</div>
+    <div style="font-size:12px;font-weight:700;letter-spacing:0.3px;">${BRAND.footerCredit}</div>
   </div>
 
 </div>

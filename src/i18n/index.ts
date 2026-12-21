@@ -424,7 +424,9 @@ export const translations = {
       thankYouMessage: 'Thank you for your business!',
       printA5: 'Print A5',
       qualityMaterials: 'Quality Building Materials',
-      questionsContact: 'Questions? Contact us at info@liyanage.lk or 0773751805 / 0412268217',
+      questionsContact: import.meta.env.VITE_DEMO_MODE === 'true'
+        ? 'Questions? Contact us at hello@nebulainfinite.com or 078-3233760 / 041-2228890'
+        : 'Questions? Contact us at info@liyanage.lk or 0773751805 / 0412268217',
       poweredBy: '© 2025 Powered by Nebulainfinite',
       customerSelected: '{{name}} selected',
       quickSaveNote: 'Quick Save - No print preview',
@@ -1616,7 +1618,9 @@ newCustomer: 'New Customer',
       thankYouMessage: 'ඔබගේ ව්‍යාපාරයට ස්තූතියි!',
       printA5: 'A5 මුද්‍රණය',
       qualityMaterials: 'ගුණාත්මක ගොඩනැගිලි ද්‍රව්‍ය',
-      questionsContact: 'ගැටළු තිබේද? info@liyanage.lk හෝ 0773751805 / 0412268217 අමතන්න',
+      questionsContact: import.meta.env.VITE_DEMO_MODE === 'true'
+        ? 'ගැටළු තිබේද? hello@nebulainfinite.com හෝ 078-3233760 / 041-2228890 අමතන්න'
+        : 'ගැටළු තිබේද? info@liyanage.lk හෝ 0773751805 / 0412268217 අමතන්න',
       poweredBy: '© 2025 Nebulainfinite මගින් බලගන්වා ඇත',
       customerSelected: '{{name}} තෝරාගත්තා',
       quickSaveNote: 'ඉක්මන් සුරැකීම - මුද්‍රණ පෙරදසුනක් නැත',

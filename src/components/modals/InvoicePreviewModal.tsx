@@ -1,5 +1,6 @@
 import React, { useCallback, useRef, useEffect } from 'react';
 import { useTheme } from '../../contexts/ThemeContext';
+import { BRAND } from '../../config/brand';
 import { Invoice, Customer, InvoiceItem } from '../../types/index';
 import { X, Printer } from 'lucide-react';
 import { useHiddenIframePrint } from '../../hooks/useHiddenIframePrint';
@@ -190,16 +191,26 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
 
                 {/* ═══ HEADER ═══ */}
                 <div style={{ textAlign: 'center', paddingBottom: '4px', borderBottom: '2px double #000' }}>
-                  <img src="/inv_logo.png" alt="LHD Logo" style={{ width: '90px', height: 'auto', display: 'block', margin: '0 auto' }} />
+                  <img
+                    src={BRAND.receiptLogoUrl}
+                    alt={BRAND.logoAlt}
+                    style={{
+                      width: BRAND.isDemo ? '56px' : '90px',
+                      height: 'auto',
+                      display: 'block',
+                      margin: '0 auto',
+                      borderRadius: BRAND.isDemo ? '12px' : '0',
+                    }}
+                  />
                   <div style={{ margin: '5px 0 3px', borderBottom: '1px solid #000', paddingBottom: '3px' }}>
-                    <div style={{ fontSize: '22px', fontWeight: 900, color: '#000', lineHeight: 1.1 }}>
-                      ලියනගේ බාත්වෙයාර්
+                    <div style={{ fontSize: BRAND.isDemo ? '18px' : '22px', fontWeight: 900, color: '#000', lineHeight: 1.1 }}>
+                      {BRAND.nameSinhala}
                     </div>
                   </div>
                   <div style={{ fontSize: '11px', ...PBBold, lineHeight: 1.5 }}>
-                    හක්මන පාර, දෙයියන්දර<br />
-                    දුරකථන: 070-5237647 / 070-2629352<br />
-                    Email: liyanagehardware1986@gmail.com
+                    {BRAND.addressSinhala}<br />
+                    දුරකථන: {BRAND.phone}<br />
+                    Email: {BRAND.email}
                   </div>
                 </div>
 
@@ -467,7 +478,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
                 <div style={{ textAlign: 'center', paddingTop: '6px', borderTop: '2px dashed #000', marginTop: '3px' }}>
                   <div style={{ fontSize: '13px', fontWeight: 800, color: '#000' }}>ස්තූතියි නැවත එන්න !</div>
                   <div style={{ margin: '4px 0', borderTop: '1px solid #000' }} />
-                  <div style={{ fontSize: '11px', ...PB, letterSpacing: '0.3px' }}>Software by nebulainfinite - 078 3233 760</div>
+                  <div style={{ fontSize: '11px', ...PB, letterSpacing: '0.3px' }}>{BRAND.footerCredit}</div>
                 </div>
 
               </div>{/* end printWrapperRef */}

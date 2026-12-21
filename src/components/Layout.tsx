@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../contexts/ThemeContext';
+import { BRAND } from '../config/brand';
 import { api } from '../lib/api';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Package, FileText, Users, Home, Sparkles, Moon, Sun, Menu, X } from 'lucide-react';
@@ -101,9 +102,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
               </div>
               <div className="flex flex-col">
                 <span className="text-base sm:text-xl font-bold dark:text-white text-slate-900 leading-tight">
-                  Liyanage<span className="text-amber-500 hidden xs:inline"> Hardware</span>
+                  {BRAND.namePrefix}<span className="text-amber-500 hidden xs:inline"> {BRAND.nameHighlight}</span>
                 </span>
-                <span className="hidden sm:inline text-[10px] dark:text-slate-500 text-slate-400 -mt-1 tracking-wider uppercase">Quality Building Materials</span>
+                <span className="hidden sm:inline text-[10px] dark:text-slate-500 text-slate-400 -mt-1 tracking-wider uppercase">{BRAND.tagline}</span>
               </div>
             </Link>
 
@@ -258,7 +259,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
                   </svg>
                 </div>
                 <span className={`text-xl font-bold ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
-                  Liyanage<span className="text-amber-500"> Hardware</span>
+                  {BRAND.namePrefix}<span className="text-amber-500"> {BRAND.nameHighlight}</span>
                 </span>
               </Link>
               <p className={`text-sm leading-relaxed ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -311,9 +312,9 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div>
               <h3 className={`text-sm font-semibold mb-4 uppercase tracking-wider ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Contact</h3>
               <ul className={`space-y-3 text-sm ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
-                <li>info@liyanage.lk</li>
-                <li>+94 71 000 0000</li>
-                <li>Colombo, Sri Lanka</li>
+                <li>{BRAND.email}</li>
+                <li>{BRAND.phone}</li>
+                <li>{BRAND.address}</li>
               </ul>
               <div className="flex gap-3 mt-4">
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors cursor-pointer ${theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700' : 'bg-slate-200 hover:bg-slate-300'}`}>

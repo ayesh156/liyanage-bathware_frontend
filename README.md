@@ -259,13 +259,23 @@ The app will be available at `http://localhost:8080`
 
 ## 🌐 Internationalization
 
-The app supports multiple languages out of the box:
+The app supports bilingual English and Sinhala localization out of the box:
 
 | Language | Code | Status |
 |----------|------|--------|
 | 🇬🇧 English | `en` | ✅ Complete |
 | 🇱🇰 Sinhala | `si` | ✅ Complete |
-| 🇱🇰 Tamil | `ta` | ✅ Complete |
+
+---
+
+## 📚 Documentation
+
+Full workspace, architecture, and API documentation is maintained in the root `docs/` directory:
+
+- [Workspace & Operations Guide](../docs/WORKSPACE.md)
+- [Codebase & Folder Structure](../docs/STRUCTURE.md)
+- [System & Technical Architecture](../docs/ARCHITECTURE.md)
+- [REST API Reference](../docs/API.md)
 
 ---
 
